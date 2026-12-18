@@ -145,7 +145,7 @@ refutes Conjecture 5.4:
   arXiv:1608.00904v2, Discrete Appl. Math. (2017), doi:10.1016/j.dam.2017.04.005.
 - **A. R. Davtyan, G. M. Minasyan and P. A. Petrosyan**, *On the deficiency of complete multipartite
   graphs*, arXiv:1912.01546v1 (2019).
-- **H. H. Khachatrian**, *Deficiency of outerplanar graphs* (2017),
+- **H. H. Khachatryan**, *Deficiency of outerplanar graphs* (2017),
   doi:10.46991/pysu:a/2017.51.1.022.
 - **A. S. Asratian, C. J. Casselgren and P. A. Petrosyan**, *Decomposing graphs into interval
   colorable subgraphs and no-wait multi-stage schedules*, Discrete Appl. Math. (2023),

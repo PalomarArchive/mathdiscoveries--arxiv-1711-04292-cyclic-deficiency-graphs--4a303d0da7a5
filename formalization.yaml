@@ -76,7 +76,7 @@ sources:
     author_endorsement: n/a
     note: "Background (litsearch C4): deficiency of complete multipartite graphs; no counterexample to Conjecture 5.4."
   - title: "Deficiency of outerplanar graphs"
-    authors: ["Hrant H. Khachatrian"]
+    authors: ["H. H. Khachatryan"]
     id: "https://doi.org/10.46991/pysu:a/2017.51.1.022"
     type: paper
     location: "https://doi.org/10.46991/pysu:a/2017.51.1.022"
