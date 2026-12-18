@@ -8,4 +8,5 @@ authors:
     orcid: "https://orcid.org/0000-0001-6221-9014"
 license: "Apache-2.0"
 url: "https://mathdiscoveries.org/results/arxiv-1711-04292-cyclic-deficiency-graphs"
+repository-code: "https://github.com/mathdiscoveries/arxiv-1711-04292-cyclic-deficiency-graphs"
 abstract: "Standalone pure-kernel Lean 4 + Mathlib formalization refuting Conjecture 5.4 of Asratian, Casselgren, and Petrosyan (arXiv:1711.04292v1) and establishing the tight asymptotic order def_c(G_h) = Theta(h 3^h): proves 2 def_c(G_h) >= (h - 5) 3^h + 5 (h >= 1), def_c(G_h) > |V(G_h)| (h >= 8), unbounded def_c(G_h)/|V(G_h)|, matching upper bounds def_c(G_1) = 0, 2 def_c(G_h) <= (4h - 7) 3^(h-1) + 5 (h >= 2, stated in integer form as 6 d + 7 3^h <= 4 h 3^h + 15 for a witnessed d >= def_c(G_h)), and 3 def_c(G_h) <= 2 h 3^h (h >= 1) via a midpoint-shift coloring, per-set and graph-level arc-cover vs colour-addition equivalence, and def_c(G) <= def(G). All 14 compared theorems in Solution.lean and the CyclicDeficiency library are proved with zero sorry, zero native_decide, and standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
