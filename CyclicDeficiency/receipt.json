@@ -1,0 +1,1654 @@
+{
+  "status": "PASS",
+  "verify_file": "CyclicDeficiency/Verify.lean",
+  "print_axioms_statements": 14,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "CyclicDeficiency.CyclicDeficiencyLe",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 30,
+      "kind": "nat_truncating_sub",
+      "declaration": "CyclicDeficiency.CyclicDeficiencyLe",
+      "snippet": "(∑ v : Fin n, (len v - G.degree v)) ≤ d",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "CyclicDeficiency.degree_le_arc_len",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "CyclicDeficiency.isCyclicInterval_iff_arc",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 14,
+    "exact_lean_claims": 14,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 14,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "CyclicDeficiency",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "CyclicDeficiency/Sanity.lean",
+  "source_files": 8,
+  "sources_sha256": "2690f0fe1f21e57af4f733c868733220434e99802fe5b5f67fd66383ebc59100",
+  "per_file_sha256": {
+    "CyclicDeficiency.lean": "fb7e8bb28039372f82250a7a1a140ff569d2b9e4d21b67c5a6bba229ea3c786f",
+    "CyclicDeficiency/ArcEquiv.lean": "1afecf5fc4e14e2d66c4a2273f676b234f06060a5d37145a0dbda2365d5f5f02",
+    "CyclicDeficiency/Basic.lean": "3598b32a674e34a33ede0bba004b1beeab8b525c138143d9d0b10aae807ffc5d",
+    "CyclicDeficiency/Deficiency.lean": "8686b0743e732da563d7848c95fbd8e13e747f80b047ea0259f19139d7f1186c",
+    "CyclicDeficiency/Defs.lean": "8288f0447e1669979a259c5d078f977aa74f1885a5757898fc79fd5cc482605b",
+    "CyclicDeficiency/MidpointUpper.lean": "ed255dd95f0aaf72f30a218c092c1b3f02b77252e0741404198dcd555ea0fa54",
+    "CyclicDeficiency/Sanity.lean": "eb93e9c1582ccc77cba3b4887058f766a16402b00c200ddf6ed97eb4235ec17e",
+    "CyclicDeficiency/Verify.lean": "51c5c5ab86c7afdefdce9126a6fedd0aa49a8c116601569aa9af2aaf065aa21e"
+  },
+  "inputs_sha256": {
+    "CyclicDeficiency/Verify.lean": "51c5c5ab86c7afdefdce9126a6fedd0aa49a8c116601569aa9af2aaf065aa21e",
+    "CyclicDeficiency.lean": "fb7e8bb28039372f82250a7a1a140ff569d2b9e4d21b67c5a6bba229ea3c786f",
+    "CyclicDeficiency/ArcEquiv.lean": "1afecf5fc4e14e2d66c4a2273f676b234f06060a5d37145a0dbda2365d5f5f02",
+    "CyclicDeficiency/Basic.lean": "3598b32a674e34a33ede0bba004b1beeab8b525c138143d9d0b10aae807ffc5d",
+    "CyclicDeficiency/Deficiency.lean": "8686b0743e732da563d7848c95fbd8e13e747f80b047ea0259f19139d7f1186c",
+    "CyclicDeficiency/Defs.lean": "8288f0447e1669979a259c5d078f977aa74f1885a5757898fc79fd5cc482605b",
+    "CyclicDeficiency/MidpointUpper.lean": "ed255dd95f0aaf72f30a218c092c1b3f02b77252e0741404198dcd555ea0fa54",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "60fc603f17442e55b6a08b1f31e7b8ecd767dcb5fd95b6d20de67357910733d4"
+  },
+  "per_file_code_signatures": {
+    "CyclicDeficiency.lean": {
+      "code_sha256": "1b4d2fa3f250e9c9d220c0686983ae2a43790f34d02da807ec1d1c23de858a5c",
+      "code_lines": 6,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/ArcEquiv.lean": {
+      "code_sha256": "3d008ca399afd39e3a3112e9b4ddff6a253c9f39a13ec8a17e2ff44a691519ef",
+      "code_lines": 364,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          234,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/Basic.lean": {
+      "code_sha256": "ddff0ce3b47ee951e11f49e7ecde612c4bb861d9e3e3add4c535feb1a0818ad1",
+      "code_lines": 1171,
+      "doc_slots": [
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          518,
+          false,
+          "decl_doc"
+        ],
+        [
+          798,
+          false,
+          "decl_doc"
+        ],
+        [
+          1139,
+          false,
+          "decl_doc"
+        ],
+        [
+          1146,
+          false,
+          "decl_doc"
+        ],
+        [
+          1160,
+          false,
+          "decl_doc"
+        ],
+        [
+          1165,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/Deficiency.lean": {
+      "code_sha256": "8beeac469dab4c0d6284e6d897148e57b5f3008a6f5ea83341c50755d4d26d92",
+      "code_lines": 125,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/Defs.lean": {
+      "code_sha256": "d11b24fbb59be8473920d5630cda7bdcbda13f207f301b225b78f31723912c0e",
+      "code_lines": 51,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/MidpointUpper.lean": {
+      "code_sha256": "5ed89898b27144a443e1dd42a2dfb8a269243d3dcf50a28632b99831053d4246",
+      "code_lines": 969,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          341,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          796,
+          false,
+          "decl_doc"
+        ],
+        [
+          848,
+          false,
+          "decl_doc"
+        ],
+        [
+          956,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/Sanity.lean": {
+      "code_sha256": "8c6a3546e2cc989f4c4f97074f13b55a7bf8cc7145cee57133151bc2aa147ee6",
+      "code_lines": 284,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/Verify.lean": {
+      "code_sha256": "2e6e2c2b48ba2f27778c81a63b2afa31b4e99215c31fc99a2ef61e2e1f468e5f",
+      "code_lines": 16,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "60fc603f17442e55b6a08b1f31e7b8ecd767dcb5fd95b6d20de67357910733d4",
+    "lakefile.toml": "bb45c44ad25b6ea4a8032b35929d105d18a920b3638c94e1046c373b7a9feddb"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "CyclicDeficiency.Sanity.isProperEdgeColoring_bot",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ratio_one",
+      "CyclicDeficiency.Sanity.not_cyclic_deficiency_ternaryTreeApex_nine",
+      "CyclicDeficiency.Sanity.ternaryTreeApex_one_symm_loopless",
+      "CyclicDeficiency.Sanity.cyclicDeficiencyAddLe_k3_zero",
+      "CyclicDeficiency.Sanity.nTree_two",
+      "CyclicDeficiency.Sanity.nTree_two_ne",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_le_sum",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_k3_zero",
+      "CyclicDeficiency.Sanity.isCyclicInterval_nonadj_neg",
+      "CyclicDeficiency.Sanity.ternaryTreeApex_two_degrees",
+      "CyclicDeficiency.Sanity.repunit3_two_ne",
+      "CyclicDeficiency.Sanity.not_cyclicDeficiencyAddLe_g8",
+      "CyclicDeficiency.Sanity.nInternal_two",
+      "CyclicDeficiency.Sanity.pendant_adj_inl_inr",
+      "CyclicDeficiency.Sanity.nVerts_eight",
+      "CyclicDeficiency.Sanity.isCyclicInterval_iff_arc_nonvacuous",
+      "CyclicDeficiency.Sanity.nInternal_two_ne",
+      "CyclicDeficiency.Sanity.deficiency_bot_zero",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_linear_nonvacuous",
+      "CyclicDeficiency.Sanity.not_isProperEdgeColoring_top_const",
+      "CyclicDeficiency.Sanity.addPendants_bot_not_adj",
+      "CyclicDeficiency.Sanity.nVerts_one",
+      "CyclicDeficiency.Sanity.incidentColors_k3_pos",
+      "CyclicDeficiency.Sanity.incidentColors_k3_neg",
+      "CyclicDeficiency.Sanity.degree_le_arc_len_nonvacuous",
+      "CyclicDeficiency.Sanity.not_isIntervalColoring_k3_const",
+      "CyclicDeficiency.Sanity.cyclicDeficiencyLe_of_deficiencyLe_nonvacuous",
+      "CyclicDeficiency.Sanity.repunit3_two",
+      "CyclicDeficiency.Sanity.pendant_adj_inl_inl",
+      "CyclicDeficiency.Sanity.deficiency_k2_zero",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_bot_zero",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_nonvacuous",
+      "CyclicDeficiency.Sanity.cyclicDeficiencyLe_iff_addLe_nonvacuous",
+      "CyclicDeficiency.Sanity.cyclicDeficiencySet_add_le_iff_arc_nonvacuous",
+      "CyclicDeficiency.Sanity.not_deficiency_ternaryTreeApex_nine",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_one",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_k2_zero",
+      "CyclicDeficiency.Sanity.isIntervalColoring_k2_const",
+      "CyclicDeficiency.Sanity.not_cyclic_deficiency_ternaryTreeApex_nonvacuous",
+      "CyclicDeficiency.Sanity.ternaryTreeApex_one_adj",
+      "CyclicDeficiency.Sanity.addPendants_one_adj",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nonvacuous",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_k3_le_three",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_two_le_four",
+      "CyclicDeficiency.Sanity.isCyclicInterval_wrap_pos",
+      "CyclicDeficiency.Sanity.cyclicDeficiencySet_add_le_iff_arc_ex"
+    ],
+    "nonvacuous_witnesses": 9,
+    "positive_tests": 26,
+    "negative_tests": 11,
+    "errors": []
+  },
+  "declarations_verified": 14,
+  "axioms_stdout_sha256": "5166c352c87fabd12a5937f8c7dd19a116a6acc6ece8407390c417c9444b43eb",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "CyclicDeficiency.not_cyclic_deficiency_le_card_vertices": "Not (∀ (n : Nat) (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj], CyclicDeficiency.CyclicDeficiencyLe G n)",
+      "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex": "∀ (h : Nat),   instLENat.le 8 h →     Not (CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) (CyclicDeficiency.nVerts h))",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ge": "∀ (h : Nat),   instLENat.le 1 h →     ∀ (d : Nat),       CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d →         instLENat.le (instHAdd.hAdd (instHMul.hMul h (instHPow.hPow 3 h)) 5)           (instHAdd.hAdd (instHMul.hMul 2 d) (instHMul.hMul 5 (instHPow.hPow 3 h)))",
+      "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex_eight": "Not (CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex 8) 9843)",
+      "CyclicDeficiency.cyclicDeficiencyLe_of_deficiencyLe": "∀ {n : Nat} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (d : Nat),   CyclicDeficiency.DeficiencyLe G d → CyclicDeficiency.CyclicDeficiencyLe G d",
+      "CyclicDeficiency.not_deficiency_ternaryTreeApex": "∀ (h : Nat),   instLENat.le 8 h →     Not (CyclicDeficiency.DeficiencyLe (CyclicDeficiency.ternaryTreeApex h) (CyclicDeficiency.nVerts h))",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ratio": "∀ (h : Nat),   instLENat.le 1 h →     ∀ (d : Nat),       CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d →         instLTNat.lt (instHMul.hMul h (CyclicDeficiency.nVerts h))           (instHAdd.hAdd (instHMul.hMul 3 d) (instHMul.hMul 6 (CyclicDeficiency.nVerts h)))",
+      "CyclicDeficiency.isCyclicInterval_iff_arc": "∀ {t : Nat},   instLENat.le 1 t →     ∀ (A : Finset (Fin t)),       Iff (CyclicDeficiency.IsCyclicInterval A)         (Exists fun start =>           Exists fun len =>             And (instLENat.le len t)               (∀ (x : Fin t),                 Iff (SetLike.instMembership.mem A x)                   (Exists fun j => And (instLTNat.lt j len) (Eq x.val (instHMod.hMod (instHAdd.hAdd start j) t)))))",
+      "CyclicDeficiency.cyclicDeficiencyLe_iff_addLe": "∀ {n : Nat} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (d : Nat),   Iff (CyclicDeficiency.CyclicDeficiencyLe G d) (CyclicDeficiency.CyclicDeficiencyAddLe G d)",
+      "CyclicDeficiency.degree_le_arc_len": "∀ {n t : Nat},   instLENat.le 1 t →     ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (α : Sym2 (Fin n) → Fin t),       CyclicDeficiency.IsProperEdgeColoring G α →         ∀ (v : Fin n) (start len : Nat),           instLENat.le len t →             (∀ (u : Fin n),                 G.Adj v u →                   Exists fun j =>                     And (instLTNat.lt j len) (Eq (α (Sym2.mk v u)).val (instHMod.hMod (instHAdd.hAdd start j) t))) →               instLENat.le (G.degree v) len",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one": "CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex 1) 0",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le": "∀ (h : Nat),   instLENat.le 2 h →     Exists fun d =>       And (CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d)         (instLENat.le (instHAdd.hAdd (instHMul.hMul 6 d) (instHMul.hMul 7 (instHPow.hPow 3 h)))           (instHAdd.hAdd (instHMul.hMul (instHMul.hMul 4 h) (instHPow.hPow 3 h)) 15))",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear": "∀ (h : Nat),   instLENat.le 1 h →     Exists fun d =>       And (CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d)         (instLENat.le (instHMul.hMul 3 d) (instHMul.hMul (instHMul.hMul 2 h) (instHPow.hPow 3 h)))",
+      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "∀ {t : Nat},   instLENat.le 1 t →     ∀ (A : Finset (Fin t)) (d : Nat),       Iff (Exists fun B => And (CyclicDeficiency.IsCyclicInterval (Finset.instUnion.union A B)) (instLENat.le B.card d))         (Exists fun start =>           Exists fun len =>             And (instLENat.le len t)               (And                 (∀ (x : Fin t),                   SetLike.instMembership.mem A x →                     Exists fun j => And (instLTNat.lt j len) (Eq x.val (instHMod.hMod (instHAdd.hAdd start j) t)))                 (instLENat.le len (instHAdd.hAdd A.card d))))"
+    },
+    "verify_axiom_queries_count": 14,
+    "trusted_definition_surface": [
+      "CyclicDeficiency.CyclicDeficiencyAddLe (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.DeficiencyLe (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.IsCyclicInterval (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.IsIntervalColoring (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.IsProperEdgeColoring (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.addPendants (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.addPendants._sparseCasesOn_1 (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.addPendants.match_1 (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.incidentColors (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.instDecidableRelTernaryTreeApex (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.nInternal (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.nTree (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.nVerts (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.repunit3 (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.repunit3._f (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.repunit3.match_1 (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.ternaryTreeApex (CyclicDeficiency.Defs)"
+    ],
+    "custom_definition_count": 18,
+    "spec_comparator_checked": 32,
+    "spec_comparator_theorems_checked": 14,
+    "spec_comparator_definitions_checked": 18,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "CyclicDeficiency.not_cyclic_deficiency_le_card_vertices": "¬∀ (n : ℕ) (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj], CyclicDeficiency.CyclicDeficiencyLe G n",
+      "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex": "∀ (h : ℕ), 8 ≤ h → ¬CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) (CyclicDeficiency.nVerts h)",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ge": "∀ (h : ℕ), 1 ≤ h → ∀ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d → h * 3 ^ h + 5 ≤ 2 * d + 5 * 3 ^ h",
+      "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex_eight": "¬CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex 8) 9843",
+      "CyclicDeficiency.cyclicDeficiencyLe_of_deficiencyLe": "∀ {n : ℕ} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (d : ℕ), CyclicDeficiency.DeficiencyLe G d → CyclicDeficiency.CyclicDeficiencyLe G d",
+      "CyclicDeficiency.not_deficiency_ternaryTreeApex": "∀ (h : ℕ), 8 ≤ h → ¬CyclicDeficiency.DeficiencyLe (CyclicDeficiency.ternaryTreeApex h) (CyclicDeficiency.nVerts h)",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ratio": "∀ (h : ℕ), 1 ≤ h → ∀ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d → h * CyclicDeficiency.nVerts h < 3 * d + 6 * CyclicDeficiency.nVerts h",
+      "CyclicDeficiency.isCyclicInterval_iff_arc": "∀ {t : ℕ}, 1 ≤ t → ∀ (A : Finset (Fin t)), CyclicDeficiency.IsCyclicInterval A ↔ ∃ (start : ℕ), ∃ len ≤ t, ∀ (x : Fin t), x ∈ A ↔ ∃ j < len, ↑x = (start + j) % t",
+      "CyclicDeficiency.cyclicDeficiencyLe_iff_addLe": "∀ {n : ℕ} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe G d ↔ CyclicDeficiency.CyclicDeficiencyAddLe G d",
+      "CyclicDeficiency.degree_le_arc_len": "∀ {n t : ℕ}, 1 ≤ t → ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (α : Sym2 (Fin n) → Fin t), CyclicDeficiency.IsProperEdgeColoring G α → ∀ (v : Fin n) (start len : ℕ), len ≤ t → (∀ (u : Fin n), G.Adj v u → ∃ j < len, ↑(α s(v, u)) = (start + j) % t) → G.degree v ≤ len",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one": "CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex 1) 0",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le": "∀ (h : ℕ), 2 ≤ h → ∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d ∧ 6 * d + 7 * 3 ^ h ≤ 4 * h * 3 ^ h + 15",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear": "∀ (h : ℕ), 1 ≤ h → ∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d ∧ 3 * d ≤ 2 * h * 3 ^ h",
+      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "∀ {t : ℕ}, 1 ≤ t → ∀ (A : Finset (Fin t)) (d : ℕ), (∃ (B : Finset (Fin t)), CyclicDeficiency.IsCyclicInterval (A ∪ B) ∧ B.card ≤ d) ↔ ∃ (start : ℕ), ∃ len ≤ t, (∀ x ∈ A, ∃ j < len, ↑x = (start + j) % t) ∧ len ≤ A.card + d"
+    },
+    "statement_sha256": {
+      "CyclicDeficiency.not_cyclic_deficiency_le_card_vertices": "a7791d2ce8506eb0acbf2cfb776eb0b64557ac846c6c6507d6057c30d29b1670",
+      "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex": "f8a84e2c503243296968db5d8496a2e982a0dc85d11ef54212d7f867c808c592",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ge": "061e67c85df324ae44d7bf9dd09b63643e683e4ba187fea78c92a833e3b64d60",
+      "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex_eight": "cc23227fd31d586d6691278233fe3a53ff6c6671532ad5933a65dcb812d514f7",
+      "CyclicDeficiency.cyclicDeficiencyLe_of_deficiencyLe": "1fa0027767d0b60484ac835d86d5dda703e96936cbbac0bdabaf30b473cbd029",
+      "CyclicDeficiency.not_deficiency_ternaryTreeApex": "761a8233aa14c3aa57ca198c86032182271d53e2268b4ff7164796c2f6bf7160",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ratio": "c51fbf869c3e011626d44282b716b0b26480cf0d5472d8dbaa98e815d216c1e9",
+      "CyclicDeficiency.isCyclicInterval_iff_arc": "8c197b29d20a7d357b58a25ebf7c6614997afa8c7f9c27ab5ac99cfe4f6c65bb",
+      "CyclicDeficiency.cyclicDeficiencyLe_iff_addLe": "d9aced9542f9679754710889cdb07a8ff78f45c59342a04fdd1361b10e306cee",
+      "CyclicDeficiency.degree_le_arc_len": "8d8df28c2b7fda1142a402cacc16e8458be082b9db9772c6439197af9e7526a4",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one": "cd6caf28b7db1b8af8efc145d305a7fc9c7c836cdb4cbbc864c25a8fb54ab333",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le": "f04a39004f8e24af9019905ccaad12cea716906cf88ddde7f0544a5acf11f200",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear": "28ff79cf563eacb61053c17508bdeb625da1e05abd115d5497df4081160511da",
+      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "cc454bc3fad66957959b840456bf099afe0c3a34a0b8b7c781b643072733a86f"
+    },
+    "binders": {
+      "CyclicDeficiency.not_cyclic_deficiency_le_card_vertices": 0,
+      "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex": 2,
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ge": 4,
+      "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex_eight": 0,
+      "CyclicDeficiency.cyclicDeficiencyLe_of_deficiencyLe": 5,
+      "CyclicDeficiency.not_deficiency_ternaryTreeApex": 2,
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ratio": 4,
+      "CyclicDeficiency.isCyclicInterval_iff_arc": 3,
+      "CyclicDeficiency.cyclicDeficiencyLe_iff_addLe": 4,
+      "CyclicDeficiency.degree_le_arc_len": 12,
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one": 0,
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le": 2,
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear": 2,
+      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": 4
+    },
+    "witness_coverage": {
+      "CyclicDeficiency.not_cyclic_deficiency_le_card_vertices": "inapplicable",
+      "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex": "required",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ge": "required",
+      "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex_eight": "inapplicable",
+      "CyclicDeficiency.cyclicDeficiencyLe_of_deficiencyLe": "required",
+      "CyclicDeficiency.not_deficiency_ternaryTreeApex": "required",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ratio": "required",
+      "CyclicDeficiency.isCyclicInterval_iff_arc": "required",
+      "CyclicDeficiency.cyclicDeficiencyLe_iff_addLe": "required",
+      "CyclicDeficiency.degree_le_arc_len": "required",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one": "inapplicable",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le": "required",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear": "required",
+      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "required"
+    },
+    "nonvacuity": {
+      "CyclicDeficiency.not_cyclic_deficiency_le_card_vertices": "True",
+      "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex": "∃ (h : ℕ) (_ : 8 ≤ h), True",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ge": "∃ (h : ℕ) (_ : 1 ≤ h) (d : ℕ) (_ : CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d), True",
+      "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex_eight": "True",
+      "CyclicDeficiency.cyclicDeficiencyLe_of_deficiencyLe": "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (inst : DecidableRel G.Adj) (d : ℕ) (_ : CyclicDeficiency.DeficiencyLe G d), True",
+      "CyclicDeficiency.not_deficiency_ternaryTreeApex": "∃ (h : ℕ) (_ : 8 ≤ h), True",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ratio": "∃ (h : ℕ) (_ : 1 ≤ h) (d : ℕ) (_ : CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d), True",
+      "CyclicDeficiency.isCyclicInterval_iff_arc": "∃ (t : ℕ) (_ : 1 ≤ t) (A : Finset (Fin t)), True",
+      "CyclicDeficiency.cyclicDeficiencyLe_iff_addLe": "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (inst : DecidableRel G.Adj) (d : ℕ), True",
+      "CyclicDeficiency.degree_le_arc_len": "∃ (n : ℕ) (t : ℕ) (_ : 1 ≤ t) (G : SimpleGraph (Fin n)) (inst : DecidableRel G.Adj) (α : Sym2 (Fin n) → Fin t) (_ : CyclicDeficiency.IsProperEdgeColoring G α) (v : Fin n) (start : ℕ) (len : ℕ) (_ : len ≤ t) (_ : ∀ (u : Fin n), G.Adj v u → ∃ j < len, ↑(α s(v, u)) = (start + j) % t), True",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one": "True",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le": "∃ (h : ℕ) (_ : 2 ≤ h), True",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear": "∃ (h : ℕ) (_ : 1 ≤ h), True",
+      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "∃ (t : ℕ) (_ : 1 ≤ t) (A : Finset (Fin t)) (d : ℕ), True"
+    },
+    "witnesses": {
+      "CyclicDeficiency.cyclicDeficiencyLe_iff_addLe": [
+        "CyclicDeficiency.Sanity.cyclicDeficiencyLe_iff_addLe_nonvacuous"
+      ],
+      "CyclicDeficiency.cyclicDeficiencyLe_of_deficiencyLe": [
+        "CyclicDeficiency.Sanity.cyclicDeficiencyLe_of_deficiencyLe_nonvacuous"
+      ],
+      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": [
+        "CyclicDeficiency.Sanity.cyclicDeficiencySet_add_le_iff_arc_nonvacuous"
+      ],
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ge": [
+        "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_nonvacuous"
+      ],
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le": [
+        "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nonvacuous"
+      ],
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear": [
+        "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_linear_nonvacuous"
+      ],
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one": [],
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ratio": [
+        "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_nonvacuous"
+      ],
+      "CyclicDeficiency.degree_le_arc_len": [
+        "CyclicDeficiency.Sanity.degree_le_arc_len_nonvacuous"
+      ],
+      "CyclicDeficiency.isCyclicInterval_iff_arc": [
+        "CyclicDeficiency.Sanity.isCyclicInterval_iff_arc_nonvacuous"
+      ],
+      "CyclicDeficiency.not_cyclic_deficiency_le_card_vertices": [],
+      "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex": [
+        "CyclicDeficiency.Sanity.not_cyclic_deficiency_ternaryTreeApex_nonvacuous"
+      ],
+      "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex_eight": [],
+      "CyclicDeficiency.not_deficiency_ternaryTreeApex": [
+        "CyclicDeficiency.Sanity.not_cyclic_deficiency_ternaryTreeApex_nonvacuous"
+      ]
+    },
+    "surface": [
+      "CyclicDeficiency.CyclicDeficiencyLe",
+      "CyclicDeficiency.IsProperEdgeColoring",
+      "CyclicDeficiency.instDecidableRelTernaryTreeApex",
+      "CyclicDeficiency.nTree",
+      "CyclicDeficiency.repunit3",
+      "CyclicDeficiency.nInternal",
+      "CyclicDeficiency.ternaryTreeApex",
+      "CyclicDeficiency.nVerts",
+      "CyclicDeficiency.DeficiencyLe",
+      "CyclicDeficiency.addPendants",
+      "CyclicDeficiency.IsIntervalColoring",
+      "CyclicDeficiency.IsCyclicInterval",
+      "CyclicDeficiency.CyclicDeficiencyAddLe",
+      "CyclicDeficiency.incidentColors"
+    ],
+    "domain_model_surface": [
+      "CyclicDeficiency.CyclicDeficiencyLe",
+      "CyclicDeficiency.IsProperEdgeColoring",
+      "CyclicDeficiency.nTree",
+      "CyclicDeficiency.repunit3",
+      "CyclicDeficiency.nInternal",
+      "CyclicDeficiency.ternaryTreeApex",
+      "CyclicDeficiency.nVerts",
+      "CyclicDeficiency.DeficiencyLe",
+      "CyclicDeficiency.addPendants",
+      "CyclicDeficiency.IsIntervalColoring",
+      "CyclicDeficiency.IsCyclicInterval",
+      "CyclicDeficiency.CyclicDeficiencyAddLe",
+      "CyclicDeficiency.incidentColors"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "CyclicDeficiency.CyclicDeficiencyLe",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "CyclicDeficiency.CyclicDeficiencyLe",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "CyclicDeficiency.degree_le_arc_len",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "CyclicDeficiency.isCyclicInterval_iff_arc",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.IsProperEdgeColoring"
+        ],
+        "name": "CyclicDeficiency.Sanity.isProperEdgeColoring_bot",
+        "statement": "CyclicDeficiency.IsProperEdgeColoring ⊥ fun (x : Sym2 (Fin 2)) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.CyclicDeficiencyLe",
+          "CyclicDeficiency.nVerts",
+          "CyclicDeficiency.ternaryTreeApex",
+          "CyclicDeficiency.instDecidableRelTernaryTreeApex"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ratio_one",
+        "statement": "∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex 1) d ∧ 1 * CyclicDeficiency.nVerts 1 < 3 * d + 6 * CyclicDeficiency.nVerts 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CyclicDeficiency.CyclicDeficiencyLe",
+          "CyclicDeficiency.nVerts",
+          "CyclicDeficiency.ternaryTreeApex",
+          "CyclicDeficiency.instDecidableRelTernaryTreeApex"
+        ],
+        "name": "CyclicDeficiency.Sanity.not_cyclic_deficiency_ternaryTreeApex_nine",
+        "statement": "¬CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex 9) (CyclicDeficiency.nVerts 9)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.nVerts",
+          "CyclicDeficiency.ternaryTreeApex",
+          "CyclicDeficiency.Sanity.ternaryTreeApex_one_symm_loopless._proof_1",
+          "CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_1",
+          "CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_2"
+        ],
+        "name": "CyclicDeficiency.Sanity.ternaryTreeApex_one_symm_loopless",
+        "statement": "(CyclicDeficiency.ternaryTreeApex 1).Adj ⟨2, CyclicDeficiency.Sanity.ternaryTreeApex_one_symm_loopless._proof_1⟩ ⟨0, CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_1⟩ ∧ ¬(CyclicDeficiency.ternaryTreeApex 1).Adj ⟨0, CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_1⟩ ⟨0, CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_1⟩ ∧ ¬(CyclicDeficiency.ternaryTreeApex 1).Adj ⟨1, CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_2⟩ ⟨2, CyclicDeficiency.Sanity.ternaryTreeApex_one_symm_loopless._proof_1⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.CyclicDeficiencyAddLe"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclicDeficiencyAddLe_k3_zero",
+        "statement": "CyclicDeficiency.CyclicDeficiencyAddLe ⊤ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.nTree"
+        ],
+        "name": "CyclicDeficiency.Sanity.nTree_two",
+        "statement": "CyclicDeficiency.nTree 2 = 13"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CyclicDeficiency.nTree"
+        ],
+        "name": "CyclicDeficiency.Sanity.nTree_two_ne",
+        "statement": "CyclicDeficiency.nTree 2 ≠ 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.CyclicDeficiencyLe"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclic_deficiency_le_sum",
+        "statement": "∀ {n : ℕ} [NeZero n] (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj], CyclicDeficiency.CyclicDeficiencyLe G (∑ v : Fin n, (n - G.degree v))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.CyclicDeficiencyLe"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclic_deficiency_k3_zero",
+        "statement": "CyclicDeficiency.CyclicDeficiencyLe ⊤ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CyclicDeficiency.IsCyclicInterval"
+        ],
+        "name": "CyclicDeficiency.Sanity.isCyclicInterval_nonadj_neg",
+        "statement": "¬CyclicDeficiency.IsCyclicInterval {0, 2}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.nVerts",
+          "CyclicDeficiency.ternaryTreeApex",
+          "CyclicDeficiency.Sanity.ternaryTreeApex_two_degrees._proof_1",
+          "CyclicDeficiency.instDecidableRelTernaryTreeApex",
+          "CyclicDeficiency.Sanity.ternaryTreeApex_two_degrees._proof_2"
+        ],
+        "name": "CyclicDeficiency.Sanity.ternaryTreeApex_two_degrees",
+        "statement": "(CyclicDeficiency.ternaryTreeApex 2).degree ⟨13, CyclicDeficiency.Sanity.ternaryTreeApex_two_degrees._proof_1⟩ = 9 ∧ (CyclicDeficiency.ternaryTreeApex 2).degree ⟨0, CyclicDeficiency.Sanity.ternaryTreeApex_two_degrees._proof_2⟩ = 3"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CyclicDeficiency.repunit3"
+        ],
+        "name": "CyclicDeficiency.Sanity.repunit3_two_ne",
+        "statement": "CyclicDeficiency.repunit3 2 ≠ 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CyclicDeficiency.CyclicDeficiencyAddLe",
+          "CyclicDeficiency.nVerts",
+          "CyclicDeficiency.ternaryTreeApex",
+          "CyclicDeficiency.instDecidableRelTernaryTreeApex"
+        ],
+        "name": "CyclicDeficiency.Sanity.not_cyclicDeficiencyAddLe_g8",
+        "statement": "¬CyclicDeficiency.CyclicDeficiencyAddLe (CyclicDeficiency.ternaryTreeApex 8) 9843"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.nInternal"
+        ],
+        "name": "CyclicDeficiency.Sanity.nInternal_two",
+        "statement": "CyclicDeficiency.nInternal 2 = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.addPendants"
+        ],
+        "name": "CyclicDeficiency.Sanity.pendant_adj_inl_inr",
+        "statement": "∀ {n : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → ℕ) (u : Fin n) (w : (v : Fin n) × Fin (p v)), (CyclicDeficiency.addPendants G p).Adj (Sum.inl u) (Sum.inr w) ↔ u = w.fst"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.nVerts"
+        ],
+        "name": "CyclicDeficiency.Sanity.nVerts_eight",
+        "statement": "CyclicDeficiency.nVerts 8 = 9842"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CyclicDeficiency.Sanity.isCyclicInterval_iff_arc_nonvacuous",
+        "statement": "∃ (t : ℕ) (_ : 1 ≤ t) (A : Finset (Fin t)), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CyclicDeficiency.nInternal"
+        ],
+        "name": "CyclicDeficiency.Sanity.nInternal_two_ne",
+        "statement": "CyclicDeficiency.nInternal 2 ≠ 13"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.DeficiencyLe"
+        ],
+        "name": "CyclicDeficiency.Sanity.deficiency_bot_zero",
+        "statement": "∀ (n : ℕ), CyclicDeficiency.DeficiencyLe ⊥ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_linear_nonvacuous",
+        "statement": "∃ (h : ℕ) (_ : 1 ≤ h), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CyclicDeficiency.IsProperEdgeColoring"
+        ],
+        "name": "CyclicDeficiency.Sanity.not_isProperEdgeColoring_top_const",
+        "statement": "¬CyclicDeficiency.IsProperEdgeColoring ⊤ fun (x : Sym2 (Fin 3)) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CyclicDeficiency.addPendants"
+        ],
+        "name": "CyclicDeficiency.Sanity.addPendants_bot_not_adj",
+        "statement": "∀ (n : ℕ) (a b : Fin n ⊕ (v : Fin n) × Fin ((fun (x : Fin n) => 0) v)), ¬(CyclicDeficiency.addPendants ⊥ fun (x : Fin n) => 0).Adj a b"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.nVerts"
+        ],
+        "name": "CyclicDeficiency.Sanity.nVerts_one",
+        "statement": "CyclicDeficiency.nVerts 1 = 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.incidentColors",
+          "CyclicDeficiency.Sanity.incidentColors_k3_pos._proof_2",
+          "CyclicDeficiency.Sanity.incidentColors_k3_pos._proof_3"
+        ],
+        "name": "CyclicDeficiency.Sanity.incidentColors_k3_pos",
+        "statement": "1 ∈ CyclicDeficiency.incidentColors ⊤ (Sym2.lift ⟨fun (a b : Fin 3) => ⟨(↑a + ↑b) % 3, ⋯⟩, CyclicDeficiency.Sanity.incidentColors_k3_pos._proof_3⟩) 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CyclicDeficiency.incidentColors",
+          "CyclicDeficiency.Sanity.incidentColors_k3_pos._proof_2",
+          "CyclicDeficiency.Sanity.incidentColors_k3_pos._proof_3"
+        ],
+        "name": "CyclicDeficiency.Sanity.incidentColors_k3_neg",
+        "statement": "0 ∉ CyclicDeficiency.incidentColors ⊤ (Sym2.lift ⟨fun (a b : Fin 3) => ⟨(↑a + ↑b) % 3, ⋯⟩, CyclicDeficiency.Sanity.incidentColors_k3_pos._proof_3⟩) 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.IsProperEdgeColoring"
+        ],
+        "name": "CyclicDeficiency.Sanity.degree_le_arc_len_nonvacuous",
+        "statement": "∃ (n : ℕ) (t : ℕ) (_ : 1 ≤ t) (G : SimpleGraph (Fin n)) (x : DecidableRel G.Adj) (α : Sym2 (Fin n) → Fin t) (_ : CyclicDeficiency.IsProperEdgeColoring G α) (v : Fin n) (start : ℕ) (len : ℕ) (_ : len ≤ t) (_ : ∀ (u : Fin n), G.Adj v u → ∃ j < len, ↑(α s(v, u)) = (start + j) % t), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CyclicDeficiency.IsIntervalColoring",
+          "CyclicDeficiency.addPendants"
+        ],
+        "name": "CyclicDeficiency.Sanity.not_isIntervalColoring_k3_const",
+        "statement": "¬CyclicDeficiency.IsIntervalColoring (CyclicDeficiency.addPendants ⊤ fun (x : Fin 3) => 0) fun (x : Sym2 (Fin 3 ⊕ (_ : Fin 3) × Fin 0)) => 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.DeficiencyLe"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclicDeficiencyLe_of_deficiencyLe_nonvacuous",
+        "statement": "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (x : DecidableRel G.Adj) (d : ℕ) (_ : CyclicDeficiency.DeficiencyLe G d), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.repunit3"
+        ],
+        "name": "CyclicDeficiency.Sanity.repunit3_two",
+        "statement": "CyclicDeficiency.repunit3 2 = 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.addPendants"
+        ],
+        "name": "CyclicDeficiency.Sanity.pendant_adj_inl_inl",
+        "statement": "∀ {n : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → ℕ) (u v : Fin n), (CyclicDeficiency.addPendants G p).Adj (Sum.inl u) (Sum.inl v) ↔ G.Adj u v"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.DeficiencyLe"
+        ],
+        "name": "CyclicDeficiency.Sanity.deficiency_k2_zero",
+        "statement": "CyclicDeficiency.DeficiencyLe ⊤ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.CyclicDeficiencyLe"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclic_deficiency_bot_zero",
+        "statement": "∀ (n : ℕ), CyclicDeficiency.CyclicDeficiencyLe ⊥ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.CyclicDeficiencyLe",
+          "CyclicDeficiency.nVerts",
+          "CyclicDeficiency.ternaryTreeApex",
+          "CyclicDeficiency.instDecidableRelTernaryTreeApex"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_nonvacuous",
+        "statement": "∃ (h : ℕ) (_ : 1 ≤ h) (d : ℕ) (_ : CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CyclicDeficiency.Sanity.cyclicDeficiencyLe_iff_addLe_nonvacuous",
+        "statement": "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (x : DecidableRel G.Adj) (d : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CyclicDeficiency.Sanity.cyclicDeficiencySet_add_le_iff_arc_nonvacuous",
+        "statement": "∃ (t : ℕ) (_ : 1 ≤ t) (A : Finset (Fin t)) (d : ℕ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CyclicDeficiency.DeficiencyLe",
+          "CyclicDeficiency.nVerts",
+          "CyclicDeficiency.ternaryTreeApex"
+        ],
+        "name": "CyclicDeficiency.Sanity.not_deficiency_ternaryTreeApex_nine",
+        "statement": "¬CyclicDeficiency.DeficiencyLe (CyclicDeficiency.ternaryTreeApex 9) (CyclicDeficiency.nVerts 9)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_one",
+        "statement": "∀ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex 1) d → 1 * 3 ^ 1 + 5 ≤ 2 * d + 5 * 3 ^ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.CyclicDeficiencyLe"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclic_deficiency_k2_zero",
+        "statement": "CyclicDeficiency.CyclicDeficiencyLe ⊤ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.IsIntervalColoring",
+          "CyclicDeficiency.addPendants"
+        ],
+        "name": "CyclicDeficiency.Sanity.isIntervalColoring_k2_const",
+        "statement": "CyclicDeficiency.IsIntervalColoring (CyclicDeficiency.addPendants ⊤ fun (x : Fin 2) => 0) fun (x : Sym2 (Fin 2 ⊕ (_ : Fin 2) × Fin 0)) => 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CyclicDeficiency.Sanity.not_cyclic_deficiency_ternaryTreeApex_nonvacuous",
+        "statement": "∃ (h : ℕ) (_ : 8 ≤ h), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.nVerts",
+          "CyclicDeficiency.ternaryTreeApex",
+          "CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_1",
+          "CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_2",
+          "CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_3",
+          "CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_4"
+        ],
+        "name": "CyclicDeficiency.Sanity.ternaryTreeApex_one_adj",
+        "statement": "(CyclicDeficiency.ternaryTreeApex 1).Adj ⟨0, CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_1⟩ ⟨1, CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_2⟩ ∧ (CyclicDeficiency.ternaryTreeApex 1).Adj ⟨3, CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_3⟩ ⟨4, CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_4⟩ ∧ ¬(CyclicDeficiency.ternaryTreeApex 1).Adj ⟨0, CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_1⟩ ⟨4, CyclicDeficiency.Sanity.ternaryTreeApex_one_adj._proof_4⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.addPendants"
+        ],
+        "name": "CyclicDeficiency.Sanity.addPendants_one_adj",
+        "statement": "(CyclicDeficiency.addPendants ⊥ fun (x : Fin 1) => 2).Adj (Sum.inl 0) (Sum.inr ⟨0, 1⟩) ∧ ¬(CyclicDeficiency.addPendants ⊥ fun (x : Fin 1) => 2).Adj (Sum.inr ⟨0, 0⟩) (Sum.inr ⟨0, 1⟩)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nonvacuous",
+        "statement": "∃ (h : ℕ) (_ : 2 ≤ h), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.CyclicDeficiencyLe"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclic_deficiency_k3_le_three",
+        "statement": "CyclicDeficiency.CyclicDeficiencyLe ⊤ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.CyclicDeficiencyLe",
+          "CyclicDeficiency.nVerts",
+          "CyclicDeficiency.ternaryTreeApex",
+          "CyclicDeficiency.instDecidableRelTernaryTreeApex"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_two_le_four",
+        "statement": "∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex 2) d ∧ d ≤ 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.IsCyclicInterval"
+        ],
+        "name": "CyclicDeficiency.Sanity.isCyclicInterval_wrap_pos",
+        "statement": "CyclicDeficiency.IsCyclicInterval {0, 3}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.IsCyclicInterval"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclicDeficiencySet_add_le_iff_arc_ex",
+        "statement": "∃ (B : Finset (Fin 4)), CyclicDeficiency.IsCyclicInterval ({0, 2} ∪ B) ∧ B.card ≤ 1"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "CyclicDeficiency.Sanity.addPendants_one_adj",
+        "CyclicDeficiency.Sanity.cyclicDeficiencyAddLe_k3_zero",
+        "CyclicDeficiency.Sanity.cyclicDeficiencySet_add_le_iff_arc_ex",
+        "CyclicDeficiency.Sanity.cyclic_deficiency_bot_zero",
+        "CyclicDeficiency.Sanity.cyclic_deficiency_k2_zero",
+        "CyclicDeficiency.Sanity.cyclic_deficiency_k3_le_three",
+        "CyclicDeficiency.Sanity.cyclic_deficiency_k3_zero",
+        "CyclicDeficiency.Sanity.cyclic_deficiency_le_sum",
+        "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ratio_one",
+        "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_two_le_four",
+        "CyclicDeficiency.Sanity.deficiency_bot_zero",
+        "CyclicDeficiency.Sanity.deficiency_k2_zero",
+        "CyclicDeficiency.Sanity.incidentColors_k3_pos",
+        "CyclicDeficiency.Sanity.isCyclicInterval_wrap_pos",
+        "CyclicDeficiency.Sanity.isIntervalColoring_k2_const",
+        "CyclicDeficiency.Sanity.isProperEdgeColoring_bot",
+        "CyclicDeficiency.Sanity.nInternal_two",
+        "CyclicDeficiency.Sanity.nTree_two",
+        "CyclicDeficiency.Sanity.nVerts_eight",
+        "CyclicDeficiency.Sanity.nVerts_one",
+        "CyclicDeficiency.Sanity.pendant_adj_inl_inl",
+        "CyclicDeficiency.Sanity.pendant_adj_inl_inr",
+        "CyclicDeficiency.Sanity.repunit3_two",
+        "CyclicDeficiency.Sanity.ternaryTreeApex_one_adj",
+        "CyclicDeficiency.Sanity.ternaryTreeApex_one_symm_loopless",
+        "CyclicDeficiency.Sanity.ternaryTreeApex_two_degrees"
+      ],
+      "negative": [
+        "CyclicDeficiency.Sanity.addPendants_bot_not_adj",
+        "CyclicDeficiency.Sanity.incidentColors_k3_neg",
+        "CyclicDeficiency.Sanity.isCyclicInterval_nonadj_neg",
+        "CyclicDeficiency.Sanity.nInternal_two_ne",
+        "CyclicDeficiency.Sanity.nTree_two_ne",
+        "CyclicDeficiency.Sanity.not_cyclicDeficiencyAddLe_g8",
+        "CyclicDeficiency.Sanity.not_cyclic_deficiency_ternaryTreeApex_nine",
+        "CyclicDeficiency.Sanity.not_deficiency_ternaryTreeApex_nine",
+        "CyclicDeficiency.Sanity.not_isIntervalColoring_k3_const",
+        "CyclicDeficiency.Sanity.not_isProperEdgeColoring_top_const",
+        "CyclicDeficiency.Sanity.repunit3_two_ne"
+      ]
+    }
+  }
+}

@@ -1,0 +1,221 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of the Cyclic Deficiency Bound def_c(G) <= |V(G)| (arXiv:1711.04292v1 Conjecture 5.4)"
+  description: "Asratian, Casselgren, and Petrosyan (arXiv:1711.04292v1, Conjecture 5.4) conjectured that every finite simple graph G has cyclic deficiency def_c(G) <= |V(G)|. This pure-kernel Lean 4 package disproves Conjecture 5.4 and determines the asymptotic order of def_c(G_h) for the height-h complete ternary tree plus apex joined to its 3^h leaves (|V(G_h)| = (3^(h+1) + 1)/2). It proves 2 def_c(G_h) >= (h - 5) 3^h + 5 for h >= 1 (hence def_c(G_h) > |V(G_h)| for h >= 8, def_c(G_8) >= 9844 > 9842, and unbounded def_c(G_h)/|V(G_h)|), the matching midpoint-shift upper bounds def_c(G_1) = 0, 2 def_c(G_h) <= (4h - 7) 3^(h-1) + 5 for h >= 2, and 3 def_c(G_h) <= 2h 3^h for h >= 1, the per-set and graph-level equivalence between arc-cover and colour-addition definitions, and def_c(G) <= def(G). G_8 is not claimed to be a smallest counterexample. All 14 compared theorems are proved with standard axioms only, zero sorry in the proofs, and zero native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/arxiv-1711-04292-cyclic-deficiency-graphs"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15"]
+
+sources:
+  - title: "Disproof of the cyclic deficiency bound def_c(G) <= |V(G)|"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/arxiv-1711-04292-cyclic-deficiency-graphs"
+    type: paper
+    location: "https://mathdiscoveries.org/results/arxiv-1711-04292-cyclic-deficiency-graphs"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion paper, archive record, and source claim ledger stating the 14 compared Lean 4 theorems, all proved with standard axioms only, zero sorry outside Challenge.lean's 14 specification placeholders and zero native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Cyclic Deficiency of Graphs"
+    authors:
+      - "Armen S. Asratian"
+      - "Carl Johan Casselgren"
+      - "Petros A. Petrosyan"
+    id: "https://arxiv.org/abs/1711.04292v1"
+    type: paper
+    location: "https://arxiv.org/abs/1711.04292v1"
+    relationship: other
+    author_endorsement: n/a
+    note: "arXiv:1711.04292v1 (12 Nov 2017) read in full: Section 1 (proper t-edge coloring), Section 2 (cyclic interval modulo t, deficiency modulo t, Definition 1), Section 3 (def_c(G) <= def(G)) and Section 5 (Conjecture 5.4). The package refutes Conjecture 5.4 as stated in that version."
+  - title: "Interval non-edge-colorable bipartite graphs and multigraphs"
+    authors: ["Petros A. Petrosyan", "Hrant H. Khachatrian"]
+    id: "https://arxiv.org/abs/1301.3811v2"
+    type: paper
+    location: "https://arxiv.org/abs/1301.3811v2"
+    relationship: other
+    author_endorsement: n/a
+    note: "Source of the tree-plus-apex construction behind the witness family G_h (J. Graph Theory 76 (2014) 200-216; journal version unread)."
+  - title: "Consecutive colorings of the edges of general graphs"
+    authors: ["Krzysztof Giaro", "Marek Kubale", "Michał Małafiejski"]
+    id: "https://doi.org/10.1016/S0012-365X(00)00437-4"
+    type: paper
+    location: "https://doi.org/10.1016/S0012-365X(00)00437-4"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background (litsearch C5): Discrete Math. 236 (2001) 131-143, Zbl 1007.05045 (https://zbmath.org/?q=an:1007.05045); introduces the deficiency def(G). Read through the zbMATH review only."
+  - title: "Local measures of interval edge-uncolorability"
+    authors: ["Carl Johan Casselgren", "Petros A. Petrosyan"]
+    id: "https://arxiv.org/abs/2609.15873v1"
+    type: paper
+    location: "https://arxiv.org/abs/2609.15873v1"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background (litsearch C2): recalls the Bouchard-Hertz-Desaulniers conjecture def(G) <= |V(G)| (line 169); does not address Conjecture 5.4."
+  - title: "Further results on the deficiency of graphs"
+    authors: ["Petros A. Petrosyan", "Hrant H. Khachatrian"]
+    id: "https://arxiv.org/abs/1608.00904v2"
+    type: paper
+    location: "https://doi.org/10.1016/j.dam.2017.04.005"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background (litsearch C3): arXiv:1608.00904v2, doi:10.1016/j.dam.2017.04.005; deficiency bounds; Section 5 lists def(G) <= |V(G)| as open; no counterexample to Conjecture 5.4."
+  - title: "On the deficiency of complete multipartite graphs"
+    authors: ["Armen R. Davtyan", "Gevorg M. Minasyan", "Petros A. Petrosyan"]
+    id: "https://arxiv.org/abs/1912.01546v1"
+    type: paper
+    location: "https://arxiv.org/abs/1912.01546v1"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background (litsearch C4): deficiency of complete multipartite graphs; no counterexample to Conjecture 5.4."
+  - title: "Deficiency of outerplanar graphs"
+    authors: ["Hrant H. Khachatrian"]
+    id: "https://doi.org/10.46991/pysu:a/2017.51.1.022"
+    type: paper
+    location: "https://doi.org/10.46991/pysu:a/2017.51.1.022"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background (litsearch C6): upper bound on deficiency of outerplanar graphs."
+  - title: "Decomposing graphs into interval colorable subgraphs and no-wait multi-stage schedules"
+    authors: ["Armen S. Asratian", "Carl Johan Casselgren", "Petros A. Petrosyan"]
+    id: "https://doi.org/10.1016/j.dam.2022.07.015"
+    type: paper
+    location: "https://doi.org/10.1016/j.dam.2022.07.015"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background (litsearch C7): cites the source paper; does not address Conjecture 5.4."
+  - title: "Some results on the palette index of graphs"
+    authors: ["Carl Johan Casselgren", "Petros A. Petrosyan"]
+    id: "https://doi.org/10.23638/dmtcs-21-3-11"
+    type: paper
+    location: "https://doi.org/10.23638/dmtcs-21-3-11"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background (litsearch C8): cites the source paper; does not address Conjecture 5.4."
+  - title: "Compact Scheduling of Open Shops"
+    authors: ["Wieslaw Kubiak"]
+    id: "https://doi.org/10.1007/978-3-030-91025-9_9"
+    type: paper
+    location: "https://doi.org/10.1007/978-3-030-91025-9_9"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background (litsearch C9): cites the source paper in a scheduling context; does not address Conjecture 5.4."
+  - title: "Investigation on interval edge-colorings of graphs"
+    authors:
+      - "A. S. Asratian"
+      - "R. R. Kamalian"
+    id: "https://doi.org/10.1006/jctb.1994.1053"
+    type: paper
+    location: "https://doi.org/10.1006/jctb.1994.1053"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background cited in draft1: J. Combin. Theory Ser. B 62 (1994) 34-43, Zbl 0805.05024, doi:10.1006/jctb.1994.1053; introduces interval edge colourings."
+  - title: "Compact cylindrical chromatic scheduling"
+    authors:
+      - "D. de Werra"
+      - "Ph. Solot"
+    id: "https://doi.org/10.1137/0404046"
+    type: paper
+    location: "https://doi.org/10.1137/0404046"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background cited in draft1: SIAM J. Discrete Math. 4 (1991) 528-534, Zbl 0754.05037, doi:10.1137/0404046; cyclic interval colourings from cylindrical open-shop scheduling."
+  - title: "On the deficiency of bipartite graphs"
+    authors:
+      - "K. Giaro"
+      - "M. Kubale"
+      - "M. Małafiejski"
+    id: "https://doi.org/10.1016/S0166-218X(99)00021-9"
+    type: paper
+    location: "https://doi.org/10.1016/S0166-218X(99)00021-9"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background cited in draft1: Discrete Appl. Math. 94 (1999) 193-203, Zbl 0933.05054, doi:10.1016/S0166-218X(99)00021-9; introduces the deficiency of a graph."
+  - title: "Lower bounds and a tabu search algorithm for the minimum deficiency problem"
+    authors:
+      - "M. Bouchard"
+      - "A. Hertz"
+      - "G. Desaulniers"
+    id: "https://doi.org/10.1007/s10878-007-9106-0"
+    type: paper
+    location: "https://doi.org/10.1007/s10878-007-9106-0"
+    relationship: other
+    author_endorsement: n/a
+    note: "Background cited in draft1: J. Comb. Optim. 17 (2009) 168-191, Zbl 1180.90344, doi:10.1007/s10878-007-9106-0; source to which arXiv:2609.15873v1 attributes the conjecture `def(G) <= |V(G)|`."
+
+related_formalizations: []
+
+status:
+  scope: "Disproves arXiv:1711.04292v1 Conjecture 5.4 (def_c(G) <= |V(G)| for every finite simple graph G) and proves matching midpoint-shift upper bounds plus the per-set and graph-level arc-cover vs colour-addition definition equivalence in pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0) for the counterexample family ternaryTreeApex h. All 14 compared declarations in Challenge.lean / Solution.lean / comparator.json (not_cyclic_deficiency_le_card_vertices, not_cyclic_deficiency_ternaryTreeApex, cyclic_deficiency_ternaryTreeApex_ge, not_cyclic_deficiency_ternaryTreeApex_eight, cyclicDeficiencyLe_of_deficiencyLe, not_deficiency_ternaryTreeApex, cyclic_deficiency_ternaryTreeApex_ratio, isCyclicInterval_iff_arc, cyclicDeficiencyLe_iff_addLe, degree_le_arc_len, cyclic_deficiency_ternaryTreeApex_one, cyclic_deficiency_ternaryTreeApex_le, cyclic_deficiency_ternaryTreeApex_le_linear, cyclicDeficiencySet_add_le_iff_arc) are proved unconditionally, with zero sorry outside Challenge.lean's 14 intentional specification placeholders, zero native_decide, and standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      framework: "AI systems"
+      models: []
+      tool_setup: "Human maintainer (Tyler B. Hughes) operated the automated workflow and curated the repository without manually authoring or refereeing proofs; autonomous AI systems found the counterexample family and midpoint-shift coloring, wrote the Lean 4 proof, and packaged this library; the Lean 4 kernel checked it on an ephemeral cloud build. Specific AI model identifiers and raw prompt/session transcripts are omitted in sanitized public reader copies (where automation.methods[].models is empty); internal provenance for the statement-fidelity audit is recorded in CyclicDeficiency/fidelity.json."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "ephemeral cloud build"
+    - method: agent
+      framework: "AI systems (statement-fidelity audit)"
+      models: []
+      tool_setup: "Automated statement-fidelity back-translation and statement-fidelity review of the 14-theorem Challenge.lean against the source claim ledger; records live in CyclicDeficiency/fidelity.json, with the companion back-translation and audit report in the companion archive at https://mathdiscoveries.org/results/arxiv-1711-04292-cyclic-deficiency-graphs (companion archive checks are reported external records that cannot be confirmed solely from this standalone submission). Specific AI model identifiers are omitted in sanitized public reader copies (where automation.methods[].models is empty)."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local sandboxed seats"
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing proofs; automated AI systems handled counterexample discovery, Lean 4 formalization, and statement-fidelity auditing (specific model identifiers and raw prompt/session transcripts are omitted in sanitized public reader copies), while the Lean 4 kernel (lake build and CyclicDeficiency/Verify.lean axiom checks) performed mechanical proof checking and independent Palomar Comparator verification runs after submission. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Colors are 0, ..., t - 1 (Fin t) instead of 1, ..., t. The edge coloring is a function on all of Sym2 (Fin n); only its values on edges of G are constrained. In CyclicDeficiencyLe, a cyclic interval modulo t is encoded as an arc {start v + j mod t : j < len v} with len v <= t, and the deficiency at v as len v - deg v (natural subtraction; degree_le_arc_len proves deg v <= len v under properness and arc coverage, so subtraction never truncates). CyclicDeficiencyAddLe encodes the source's colour-addition form (Definition 1) directly via incidentColors and IsCyclicInterval, cyclicDeficiencyLe_iff_addLe proves CyclicDeficiencyLe G d <-> CyclicDeficiencyAddLe G d, and cyclicDeficiencySet_add_le_iff_arc proves the per-set fixed-(t, A) colour-addition vs arc-cover budget equivalence without natural subtraction (written len <= A.card + d, since A subset arc implies A.card <= len). Proper t-edge colorings are not required to use all t colors, matching the source's Section 1 definition. For the ordinary deficiency def(G), interval colors are arbitrary natural numbers (beta : Sym2 V -> Nat) rather than 1, ..., t; the interval condition is Set.OrdConnected; and the p(v) pendant edges at v are attached to fresh vertices indexed by a Sigma type (Fin n plus Sigma v, Fin (p v))."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked via CyclicDeficiency/Verify.lean (14 explicitly listed compared theorems; other declarations such as Sanity.lean, definitions, and compiler auxiliaries are not separately queried there; Solution.lean and the library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 14 intentional Palomar Comparator sorry placeholders). An automated statement-fidelity assessment mapped all 14 formal Lean theorem statements against their informal mathematical statements; CyclicDeficiency/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witnesses, and footgun signoffs. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "CyclicDeficiency"
+  theorems:
+    - name: "not_cyclic_deficiency_le_card_vertices"
+      informal: "It is false that every finite simple graph G on n vertices has def_c(G) <= n (arXiv:1711.04292v1 Conjecture 5.4)."
+    - name: "not_cyclic_deficiency_ternaryTreeApex"
+      informal: "For every h >= 8, the ternary tree of height h plus an apex joined to its leaves has def_c(G_h) > |V(G_h)|."
+    - name: "cyclic_deficiency_ternaryTreeApex_ge"
+      informal: "For every h >= 1, 2 def_c(G_h) >= (h - 5) 3^h + 5."
+    - name: "not_cyclic_deficiency_ternaryTreeApex_eight"
+      informal: "Not CyclicDeficiencyLe (ternaryTreeApex 8) 9843, i.e., def_c(G_8) >= 9844 (G_8 has 9842 vertices, checked in Sanity.lean)."
+    - name: "cyclicDeficiencyLe_of_deficiencyLe"
+      informal: "For every finite simple graph G, def_c(G) <= def(G), where def(G) is the least number of pendant edges whose attachment makes G interval colorable (arXiv:1711.04292v1 Section 3)."
+    - name: "not_deficiency_ternaryTreeApex"
+      informal: "For every h >= 8, def(G_h) > |V(G_h)|."
+    - name: "cyclic_deficiency_ternaryTreeApex_ratio"
+      informal: "For every h >= 1, h |V(G_h)| < 3 def_c(G_h) + 6 |V(G_h)|, so def_c(G_h)/|V(G_h)| is unbounded."
+    - name: "isCyclicInterval_iff_arc"
+      informal: "Cyclic-interval arc equivalence: for t >= 1, a subset A of Fin t is a cyclic interval modulo t iff it is a cyclic arc {start + j mod t : j < len} with len <= t."
+    - name: "cyclicDeficiencyLe_iff_addLe"
+      informal: "Arc-cover vs colour-addition equivalence: for every finite simple graph G on Fin n and natural d, the arc-cover definition CyclicDeficiencyLe G d holds iff the colour-addition definition CyclicDeficiencyAddLe G d holds."
+    - name: "degree_le_arc_len"
+      informal: "Covering-arc degree bound: under any proper t-edge coloring (t >= 1), a cyclic arc of length len <= t covering all incident colors at v satisfies deg(v) <= len."
+    - name: "cyclic_deficiency_ternaryTreeApex_one"
+      informal: "At height h = 1, G_1 has cyclic deficiency 0."
+    - name: "cyclic_deficiency_ternaryTreeApex_le"
+      informal: "For every h >= 2, there exists d with CyclicDeficiencyLe (ternaryTreeApex h) d and 6 d + 7 3^h <= 4 h 3^h + 15 (equivalently 2 def_c(G_h) <= (4h - 7) 3^(h - 1) + 5); the proof construction witnesses this with the midpoint-shift coloring."
+    - name: "cyclic_deficiency_ternaryTreeApex_le_linear"
+      informal: "For every h >= 1, there exists d with CyclicDeficiencyLe (ternaryTreeApex h) d and 3 d <= 2 h 3^h (combining with cyclic_deficiency_ternaryTreeApex_ge to yield def_c(G_h) = Theta(h 3^h))."
+    - name: "cyclicDeficiencySet_add_le_iff_arc"
+      informal: "Per-set arc-cover vs colour-addition budget equivalence: for t >= 1, A subset Fin t, and d in N, there exists B subset Fin t with IsCyclicInterval (A union B) and |B| <= d iff some cyclic arc of length len <= t covers A with len <= |A| + d."

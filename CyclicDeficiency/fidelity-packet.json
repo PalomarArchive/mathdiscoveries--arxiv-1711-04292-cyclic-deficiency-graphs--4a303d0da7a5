@@ -1,0 +1,220 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "CyclicDeficiency.CyclicDeficiencyAddLe",
+      "type": "{n : ℕ} → (G : SimpleGraph (Fin n)) → [DecidableRel G.Adj] → ℕ → Prop",
+      "value": "fun {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : ℕ) =>\n  ∃ (t : ℕ) (_ : 1 ≤ t) (α : Sym2 (Fin n) → Fin t),\n    CyclicDeficiency.IsProperEdgeColoring G α ∧\n      ∃ (B : Fin n → Finset (Fin t)),\n        (∀ (v : Fin n), CyclicDeficiency.IsCyclicInterval (CyclicDeficiency.incidentColors G α v ∪ B v)) ∧\n          ∑ v : Fin n, (B v).card ≤ d"
+    },
+    {
+      "kind": "def",
+      "name": "CyclicDeficiency.CyclicDeficiencyLe",
+      "type": "{n : ℕ} → (G : SimpleGraph (Fin n)) → [DecidableRel G.Adj] → ℕ → Prop",
+      "value": "fun {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : ℕ) =>\n  ∃ (t : ℕ) (_ : 1 ≤ t) (α : Sym2 (Fin n) → Fin t),\n    CyclicDeficiency.IsProperEdgeColoring G α ∧\n      ∃ (start : Fin n → ℕ) (len : Fin n → ℕ),\n        (∀ (v : Fin n), len v ≤ t) ∧\n          (∀ (v u : Fin n), G.Adj v u → ∃ j < len v, ↑(α s(v, u)) = (start v + j) % t) ∧\n            ∑ v : Fin n, (len v - G.degree v) ≤ d",
+      "value_typed": "fun {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : ℕ) =>\n  ∃ (t : ℕ) (_ : 1 ≤ t) (α : Sym2 (Fin n) → Fin t),\n    CyclicDeficiency.IsProperEdgeColoring G α ∧\n      ∃ (start : Fin n → ℕ) (len : Fin n → ℕ),\n        (∀ (v : Fin n), len v ≤ t) ∧\n          (∀ (v u : Fin n), G.Adj v u → ∃ j < len v, (↑(α s(v, u)) : ℕ) = (start v + j) % t) ∧\n            ∑ v : Fin n, (len v - G.degree v) ≤ d"
+    },
+    {
+      "kind": "def",
+      "name": "CyclicDeficiency.DeficiencyLe",
+      "type": "{n : ℕ} → SimpleGraph (Fin n) → ℕ → Prop",
+      "value": "fun {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) =>\n  ∃ (p : Fin n → ℕ),\n    ∑ v : Fin n, p v ≤ d ∧\n      ∃ (β : Sym2 (Fin n ⊕ (v : Fin n) × Fin (p v)) → ℕ),\n        CyclicDeficiency.IsIntervalColoring (CyclicDeficiency.addPendants G p) β"
+    },
+    {
+      "kind": "def",
+      "name": "CyclicDeficiency.IsCyclicInterval",
+      "type": "{t : ℕ} → Finset (Fin t) → Prop",
+      "value": "fun {t : ℕ} (A : Finset (Fin t)) => (↑A).OrdConnected ∨ (↑(Finset.univ \\ A)).OrdConnected",
+      "value_typed": "fun {t : ℕ} (A : Finset (Fin t)) => (↑A : Set (Fin t)).OrdConnected ∨ (↑(Finset.univ \\ A) : Set (Fin t)).OrdConnected"
+    },
+    {
+      "kind": "def",
+      "name": "CyclicDeficiency.IsIntervalColoring",
+      "type": "{V : Type} → SimpleGraph V → (Sym2 V → ℕ) → Prop",
+      "value": "fun {V : Type} (H : SimpleGraph V) (β : Sym2 V → ℕ) =>\n  (∀ (u v w : V), H.Adj u v → H.Adj u w → v ≠ w → β s(u, v) ≠ β s(u, w)) ∧\n    ∀ (u : V), {c : ℕ | ∃ (v : V), H.Adj u v ∧ β s(u, v) = c}.OrdConnected"
+    },
+    {
+      "kind": "def",
+      "name": "CyclicDeficiency.IsProperEdgeColoring",
+      "type": "{n t : ℕ} → SimpleGraph (Fin n) → (Sym2 (Fin n) → Fin t) → Prop",
+      "value": "fun {n t : ℕ} (G : SimpleGraph (Fin n)) (α : Sym2 (Fin n) → Fin t) =>\n  ∀ (u v w : Fin n), G.Adj u v → G.Adj u w → v ≠ w → α s(u, v) ≠ α s(u, w)"
+    },
+    {
+      "kind": "def",
+      "name": "CyclicDeficiency.addPendants",
+      "type": "{n : ℕ} → SimpleGraph (Fin n) → (p : Fin n → ℕ) → SimpleGraph (Fin n ⊕ (v : Fin n) × Fin (p v))",
+      "value": "fun {n : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → ℕ) =>\n  SimpleGraph.fromRel fun (a b : Fin n ⊕ (v : Fin n) × Fin (p v)) =>\n    match a, b with\n    | Sum.inl u, Sum.inl v => G.Adj u v\n    | Sum.inl u, Sum.inr w => u = w.fst\n    | x, x_1 => False"
+    },
+    {
+      "kind": "def",
+      "name": "CyclicDeficiency.incidentColors",
+      "type": "{n t : ℕ} → (G : SimpleGraph (Fin n)) → [DecidableRel G.Adj] → (Sym2 (Fin n) → Fin t) → Fin n → Finset (Fin t)",
+      "value": "fun {n t : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (α : Sym2 (Fin n) → Fin t) (v : Fin n) =>\n  Finset.image (fun (u : Fin n) => α s(v, u)) (G.neighborFinset v)"
+    },
+    {
+      "kind": "instance",
+      "name": "CyclicDeficiency.instDecidableRelTernaryTreeApex",
+      "type": "(h : ℕ) → DecidableRel (CyclicDeficiency.ternaryTreeApex h).Adj",
+      "value": "fun (h : ℕ) (u v : Fin (CyclicDeficiency.nVerts h)) => id inferInstance"
+    },
+    {
+      "kind": "def",
+      "name": "CyclicDeficiency.nInternal",
+      "type": "ℕ → ℕ",
+      "value": "fun (h : ℕ) => CyclicDeficiency.repunit3 h"
+    },
+    {
+      "kind": "def",
+      "name": "CyclicDeficiency.nTree",
+      "type": "ℕ → ℕ",
+      "value": "fun (h : ℕ) => CyclicDeficiency.repunit3 (h + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "CyclicDeficiency.nVerts",
+      "type": "ℕ → ℕ",
+      "value": "fun (h : ℕ) => CyclicDeficiency.nTree h + 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "CyclicDeficiency.repunit3.eq_1",
+          "statement": "CyclicDeficiency.repunit3 0 = 0"
+        },
+        {
+          "name": "CyclicDeficiency.repunit3.eq_2",
+          "statement": "∀ (h : ℕ), CyclicDeficiency.repunit3 h.succ = 3 * CyclicDeficiency.repunit3 h + 1"
+        }
+      ],
+      "kind": "def",
+      "name": "CyclicDeficiency.repunit3",
+      "type": "ℕ → ℕ",
+      "value": "fun (x : ℕ) => Nat.brecOn x CyclicDeficiency.repunit3._f"
+    },
+    {
+      "kind": "def",
+      "name": "CyclicDeficiency.ternaryTreeApex",
+      "type": "(h : ℕ) → SimpleGraph (Fin (CyclicDeficiency.nVerts h))",
+      "value": "fun (h : ℕ) =>\n  SimpleGraph.fromRel fun (u v : Fin (CyclicDeficiency.nVerts h)) =>\n    ↑u < CyclicDeficiency.nInternal h ∧ (↑v = 3 * ↑u + 1 ∨ ↑v = 3 * ↑u + 2 ∨ ↑v = 3 * ↑u + 3) ∨\n      CyclicDeficiency.nInternal h ≤ ↑u ∧ ↑u < CyclicDeficiency.nTree h ∧ ↑v = CyclicDeficiency.nTree h",
+      "value_typed": "fun (h : ℕ) =>\n  SimpleGraph.fromRel fun (u v : Fin (CyclicDeficiency.nVerts h)) =>\n    (↑u : ℕ) < CyclicDeficiency.nInternal h ∧\n        ((↑v : ℕ) = 3 * (↑u : ℕ) + 1 ∨ (↑v : ℕ) = 3 * (↑u : ℕ) + 2 ∨ (↑v : ℕ) = 3 * (↑u : ℕ) + 3) ∨\n      CyclicDeficiency.nInternal h ≤ (↑u : ℕ) ∧\n        (↑u : ℕ) < CyclicDeficiency.nTree h ∧ (↑v : ℕ) = CyclicDeficiency.nTree h"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "CyclicDeficiency.CyclicDeficiencyLe",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CyclicDeficiency.CyclicDeficiencyLe",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CyclicDeficiency.degree_le_arc_len",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CyclicDeficiency.isCyclicInterval_iff_arc",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "CyclicDeficiency.cyclicDeficiencyLe_iff_addLe",
+      "statement": "∀ {n : ℕ} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe G d ↔ CyclicDeficiency.CyclicDeficiencyAddLe G d",
+      "statement_sha256": "d9aced9542f9679754710889cdb07a8ff78f45c59342a04fdd1361b10e306cee"
+    },
+    {
+      "name": "CyclicDeficiency.cyclicDeficiencyLe_of_deficiencyLe",
+      "statement": "∀ {n : ℕ} (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (d : ℕ), CyclicDeficiency.DeficiencyLe G d → CyclicDeficiency.CyclicDeficiencyLe G d",
+      "statement_sha256": "1fa0027767d0b60484ac835d86d5dda703e96936cbbac0bdabaf30b473cbd029"
+    },
+    {
+      "name": "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc",
+      "statement": "∀ {t : ℕ}, 1 ≤ t → ∀ (A : Finset (Fin t)) (d : ℕ), (∃ (B : Finset (Fin t)), CyclicDeficiency.IsCyclicInterval (A ∪ B) ∧ B.card ≤ d) ↔ ∃ (start : ℕ), ∃ len ≤ t, (∀ x ∈ A, ∃ j < len, ↑x = (start + j) % t) ∧ len ≤ A.card + d",
+      "statement_sha256": "cc454bc3fad66957959b840456bf099afe0c3a34a0b8b7c781b643072733a86f",
+      "statement_typed": "∀ {t : ℕ}, 1 ≤ t → ∀ (A : Finset (Fin t)) (d : ℕ), (∃ (B : Finset (Fin t)), CyclicDeficiency.IsCyclicInterval (A ∪ B) ∧ B.card ≤ d) ↔ ∃ (start : ℕ), ∃ len ≤ t, (∀ x ∈ A, ∃ j < len, (↑x : ℕ) = (start + j) % t) ∧ len ≤ A.card + d"
+    },
+    {
+      "name": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ge",
+      "statement": "∀ (h : ℕ), 1 ≤ h → ∀ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d → h * 3 ^ h + 5 ≤ 2 * d + 5 * 3 ^ h",
+      "statement_sha256": "061e67c85df324ae44d7bf9dd09b63643e683e4ba187fea78c92a833e3b64d60"
+    },
+    {
+      "name": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le",
+      "statement": "∀ (h : ℕ), 2 ≤ h → ∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d ∧ 6 * d + 7 * 3 ^ h ≤ 4 * h * 3 ^ h + 15",
+      "statement_sha256": "f04a39004f8e24af9019905ccaad12cea716906cf88ddde7f0544a5acf11f200"
+    },
+    {
+      "name": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear",
+      "statement": "∀ (h : ℕ), 1 ≤ h → ∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d ∧ 3 * d ≤ 2 * h * 3 ^ h",
+      "statement_sha256": "28ff79cf563eacb61053c17508bdeb625da1e05abd115d5497df4081160511da"
+    },
+    {
+      "name": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one",
+      "statement": "CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex 1) 0",
+      "statement_sha256": "cd6caf28b7db1b8af8efc145d305a7fc9c7c836cdb4cbbc864c25a8fb54ab333"
+    },
+    {
+      "name": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ratio",
+      "statement": "∀ (h : ℕ), 1 ≤ h → ∀ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d → h * CyclicDeficiency.nVerts h < 3 * d + 6 * CyclicDeficiency.nVerts h",
+      "statement_sha256": "c51fbf869c3e011626d44282b716b0b26480cf0d5472d8dbaa98e815d216c1e9"
+    },
+    {
+      "name": "CyclicDeficiency.degree_le_arc_len",
+      "statement": "∀ {n t : ℕ}, 1 ≤ t → ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (α : Sym2 (Fin n) → Fin t), CyclicDeficiency.IsProperEdgeColoring G α → ∀ (v : Fin n) (start len : ℕ), len ≤ t → (∀ (u : Fin n), G.Adj v u → ∃ j < len, ↑(α s(v, u)) = (start + j) % t) → G.degree v ≤ len",
+      "statement_sha256": "8d8df28c2b7fda1142a402cacc16e8458be082b9db9772c6439197af9e7526a4",
+      "statement_typed": "∀ {n t : ℕ}, 1 ≤ t → ∀ (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj] (α : Sym2 (Fin n) → Fin t), CyclicDeficiency.IsProperEdgeColoring G α → ∀ (v : Fin n) (start len : ℕ), len ≤ t → (∀ (u : Fin n), G.Adj v u → ∃ j < len, (↑(α s(v, u)) : ℕ) = (start + j) % t) → G.degree v ≤ len"
+    },
+    {
+      "name": "CyclicDeficiency.isCyclicInterval_iff_arc",
+      "statement": "∀ {t : ℕ}, 1 ≤ t → ∀ (A : Finset (Fin t)), CyclicDeficiency.IsCyclicInterval A ↔ ∃ (start : ℕ), ∃ len ≤ t, ∀ (x : Fin t), x ∈ A ↔ ∃ j < len, ↑x = (start + j) % t",
+      "statement_sha256": "8c197b29d20a7d357b58a25ebf7c6614997afa8c7f9c27ab5ac99cfe4f6c65bb",
+      "statement_typed": "∀ {t : ℕ}, 1 ≤ t → ∀ (A : Finset (Fin t)), CyclicDeficiency.IsCyclicInterval A ↔ ∃ (start : ℕ), ∃ len ≤ t, ∀ (x : Fin t), x ∈ A ↔ ∃ j < len, (↑x : ℕ) = (start + j) % t"
+    },
+    {
+      "name": "CyclicDeficiency.not_cyclic_deficiency_le_card_vertices",
+      "statement": "¬∀ (n : ℕ) (G : SimpleGraph (Fin n)) [inst : DecidableRel G.Adj], CyclicDeficiency.CyclicDeficiencyLe G n",
+      "statement_sha256": "a7791d2ce8506eb0acbf2cfb776eb0b64557ac846c6c6507d6057c30d29b1670"
+    },
+    {
+      "name": "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex",
+      "statement": "∀ (h : ℕ), 8 ≤ h → ¬CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) (CyclicDeficiency.nVerts h)",
+      "statement_sha256": "f8a84e2c503243296968db5d8496a2e982a0dc85d11ef54212d7f867c808c592"
+    },
+    {
+      "name": "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex_eight",
+      "statement": "¬CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex 8) 9843",
+      "statement_sha256": "cc23227fd31d586d6691278233fe3a53ff6c6671532ad5933a65dcb812d514f7"
+    },
+    {
+      "name": "CyclicDeficiency.not_deficiency_ternaryTreeApex",
+      "statement": "∀ (h : ℕ), 8 ≤ h → ¬CyclicDeficiency.DeficiencyLe (CyclicDeficiency.ternaryTreeApex h) (CyclicDeficiency.nVerts h)",
+      "statement_sha256": "761a8233aa14c3aa57ca198c86032182271d53e2268b4ff7164796c2f6bf7160"
+    }
+  ]
+}

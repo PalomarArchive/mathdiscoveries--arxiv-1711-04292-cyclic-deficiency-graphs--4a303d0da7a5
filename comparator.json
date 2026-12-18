@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CyclicDeficiency.not_cyclic_deficiency_le_card_vertices",
+    "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex",
+    "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ge",
+    "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex_eight",
+    "CyclicDeficiency.cyclicDeficiencyLe_of_deficiencyLe",
+    "CyclicDeficiency.not_deficiency_ternaryTreeApex",
+    "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ratio",
+    "CyclicDeficiency.isCyclicInterval_iff_arc",
+    "CyclicDeficiency.cyclicDeficiencyLe_iff_addLe",
+    "CyclicDeficiency.degree_le_arc_len",
+    "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one",
+    "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le",
+    "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear",
+    "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

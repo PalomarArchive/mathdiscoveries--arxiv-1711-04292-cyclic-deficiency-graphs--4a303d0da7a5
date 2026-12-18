@@ -1,0 +1,233 @@
+{
+  "schema_version": 2,
+  "target": "CyclicDeficiency",
+  "spec_module": "Challenge",
+  "spec_sha256": "af6f41574d996ae2f527afb16fd82b7ea7246aa91932ce9e5b1d93b158e7018e",
+  "sources_sha256": "2690f0fe1f21e57af4f733c868733220434e99802fe5b5f67fd66383ebc59100",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "pure-math",
+  "open_problems": [],
+  "external_hypotheses": [],
+  "scope": {
+    "axiom_reports": 14,
+    "specification_definitions": 14,
+    "compared_theorems": 14,
+    "supporting": 0,
+    "claims_total": 14,
+    "claims_exact_in_lean": 14,
+    "note": "Verify.lean issues 14 standalone #print axioms queries, one for each of the 14 explicitly listed compared theorems in CyclicDeficiency. It does not query every public declaration: the 14 specification definitions of Challenge.lean, Sanity.lean theorems, and compiler-generated auxiliary theorems such as *.eq_1 are not separately queried in Verify.lean.",
+    "summary": "claims: exact=14 of 14; witness_coverage: inapplicable=3, required=11; footgun_signoffs: 5 (modulo_operator=4, nat_truncating_sub=1), all safe; blocking reds: 0"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "id": "C1",
+      "lean_theorem": "CyclicDeficiency.not_cyclic_deficiency_le_card_vertices",
+      "lean_statement_sha256": "a7791d2ce8506eb0acbf2cfb776eb0b64557ac846c6c6507d6057c30d29b1670",
+      "informal_statement": "Conjecture 5.4 of arXiv:1711.04292v1 (\"For any graph G, def_c(G) ≤ |V(G)|\") is false: it is not true that every finite simple graph G satisfies def_c(G) ≤ |V(G)|.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null,
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C2",
+      "id": "C2",
+      "lean_theorem": "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex",
+      "lean_statement_sha256": "f8a84e2c503243296968db5d8496a2e982a0dc85d11ef54212d7f867c808c592",
+      "informal_statement": "For every h ≥ 8, the graph G_h (the complete ternary tree of height h plus one apex vertex joined to its 3^h leaves) has def_c(G_h) > |V(G_h)|, so the graphs G_h with h ≥ 8 form an infinite family of counterexamples to Conjecture 5.4 of arXiv:1711.04292v1 (\"For any graph G, def_c(G) ≤ |V(G)|\").",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.not_cyclic_deficiency_ternaryTreeApex_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C3",
+      "id": "C3",
+      "lean_theorem": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ge",
+      "lean_statement_sha256": "061e67c85df324ae44d7bf9dd09b63643e683e4ba187fea78c92a833e3b64d60",
+      "informal_statement": "For every h ≥ 1, the graph G_h (the complete ternary tree of height h plus one apex vertex joined to its 3^h leaves) satisfies 2 · def_c(G_h) ≥ (h - 5) · 3^h + 5, stated without subtraction as h · 3^h + 5 ≤ 2 · d + 5 · 3^h for every natural number d with def_c(G_h) ≤ d.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C4",
+      "id": "C4",
+      "lean_theorem": "CyclicDeficiency.not_cyclic_deficiency_ternaryTreeApex_eight",
+      "lean_statement_sha256": "cc23227fd31d586d6691278233fe3a53ff6c6671532ad5933a65dcb812d514f7",
+      "informal_statement": "The graph G_8 (the complete ternary tree of height 8 plus one apex vertex joined to its 3^8 leaves) satisfies def_c(G_8) ≥ 9844, so def_c(G_8) > 9842 = |V(G_8)|.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null,
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C5",
+      "id": "C5",
+      "lean_theorem": "CyclicDeficiency.cyclicDeficiencyLe_of_deficiencyLe",
+      "lean_statement_sha256": "1fa0027767d0b60484ac835d86d5dda703e96936cbbac0bdabaf30b473cbd029",
+      "informal_statement": "For every finite simple graph G and every natural number d, if def(G) ≤ d then def_c(G) ≤ d; that is, def_c(G) ≤ def(G).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclicDeficiencyLe_of_deficiencyLe_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C6",
+      "id": "C6",
+      "lean_theorem": "CyclicDeficiency.not_deficiency_ternaryTreeApex",
+      "lean_statement_sha256": "761a8233aa14c3aa57ca198c86032182271d53e2268b4ff7164796c2f6bf7160",
+      "informal_statement": "For every h ≥ 8, the graph G_h (the complete ternary tree of height h plus one apex vertex joined to its 3^h leaves) has def(G_h) > |V(G_h)|, where def is the deficiency of Giaro et al. (the minimum number of pendant edges whose attachment makes the graph interval colorable).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.not_cyclic_deficiency_ternaryTreeApex_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C7",
+      "id": "C7",
+      "lean_theorem": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ratio",
+      "lean_statement_sha256": "c51fbf869c3e011626d44282b716b0b26480cf0d5472d8dbaa98e815d216c1e9",
+      "informal_statement": "For every h ≥ 1, def_c(G_h) > ((h - 6) / 3) · |V(G_h)|, stated without division or subtraction as h · |V(G_h)| < 3 · d + 6 · |V(G_h)| for every natural number d with def_c(G_h) ≤ d; so def_c(G_h) / |V(G_h)| is unbounded.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C8",
+      "id": "C8",
+      "lean_theorem": "CyclicDeficiency.isCyclicInterval_iff_arc",
+      "lean_statement_sha256": "8c197b29d20a7d357b58a25ebf7c6614997afa8c7f9c27ab5ac99cfe4f6c65bb",
+      "informal_statement": "For every t ≥ 1, a subset A ⊆ {0, …, t - 1} is a cyclic interval modulo t (either A or {0, …, t - 1} \\ A is an interval of consecutive integers, counting the empty set as an interval) if and only if A is a cyclic arc {start + j mod t : 0 ≤ j < len} of length len ≤ t.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.isCyclicInterval_iff_arc_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C9",
+      "id": "C9",
+      "lean_theorem": "CyclicDeficiency.cyclicDeficiencyLe_iff_addLe",
+      "lean_statement_sha256": "d9aced9542f9679754710889cdb07a8ff78f45c59342a04fdd1361b10e306cee",
+      "informal_statement": "For every finite simple graph G on Fin n and every natural number d, the arc-cover definition of def_c(G) ≤ d (`CyclicDeficiencyLe G d`) holds if and only if the colour-addition definition of def_c(G) ≤ d (`CyclicDeficiencyAddLe G d`, Definition 1 of arXiv:1711.04292v1: some proper t-edge coloring with t ≥ 1 and per-vertex added color sets B_v ⊆ {0, …, t - 1} making S(v, α) ∪ B_v a cyclic interval modulo t with ∑_v |B_v| ≤ d) holds.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclicDeficiencyLe_iff_addLe_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C10",
+      "id": "C10",
+      "lean_theorem": "CyclicDeficiency.degree_le_arc_len",
+      "lean_statement_sha256": "8d8df28c2b7fda1142a402cacc16e8458be082b9db9772c6439197af9e7526a4",
+      "informal_statement": "For every finite simple graph G on Fin n, t ≥ 1, proper t-edge coloring α, vertex v, and cyclic arc {start + j mod t : 0 ≤ j < len} of length len ≤ t covering all colors on edges incident to v, the arc length satisfies deg(v) ≤ len (so the natural subtraction len - deg(v) in the arc-cover definition never truncates).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.degree_le_arc_len_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C11",
+      "id": "C11",
+      "lean_theorem": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one",
+      "lean_statement_sha256": "cd6caf28b7db1b8af8efc145d305a7fc9c7c836cdb4cbbc864c25a8fb54ab333",
+      "informal_statement": "At height h = 1, the graph G_1 has cyclic deficiency 0: `CyclicDeficiencyLe (ternaryTreeApex 1) 0`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null,
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C12",
+      "id": "C12",
+      "lean_theorem": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le",
+      "lean_statement_sha256": "f04a39004f8e24af9019905ccaad12cea716906cf88ddde7f0544a5acf11f200",
+      "informal_statement": "For every height h ≥ 2, there exists a natural number d satisfying `CyclicDeficiencyLe (ternaryTreeApex h) d` and `6 * d + 7 * 3 ^ h ≤ 4 * h * 3 ^ h + 15` (equivalently 2 · def_c(G_h) ≤ (4h - 7) · 3^(h - 1) + 5).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C13",
+      "id": "C13",
+      "lean_theorem": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear",
+      "lean_statement_sha256": "28ff79cf563eacb61053c17508bdeb625da1e05abd115d5497df4081160511da",
+      "informal_statement": "For every height h ≥ 1, there exists a natural number d satisfying `CyclicDeficiencyLe (ternaryTreeApex h) d` and `3 * d ≤ 2 * h * 3 ^ h` (equivalently def_c(G_h) ≤ (2/3) h · 3^h with zero lower-order error term).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_linear_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C14",
+      "id": "C14",
+      "lean_theorem": "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc",
+      "lean_statement_sha256": "cc454bc3fad66957959b840456bf099afe0c3a34a0b8b7c781b643072733a86f",
+      "informal_statement": "For every t ≥ 1, subset A ⊆ {0, …, t - 1}, and natural number d, there exists a subset B ⊆ {0, …, t - 1} with |B| ≤ d such that A ∪ B is a cyclic interval modulo t if and only if there exists a cyclic arc {start + j mod t : 0 ≤ j < len} of length len ≤ t covering A with len ≤ |A| + d (equivalently, the deficiency modulo t of A is the minimum of |C| - |A| over all cyclic arcs C ⊇ A).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclicDeficiencySet_add_le_iff_arc_nonvacuous",
+      "outside_lean_barrier": null
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "CyclicDeficiency.CyclicDeficiencyLe",
+      "kind": "modulo_operator",
+      "justification": "The only % is (start v + j) % t, and t is bound together with the witness _ht : 1 <= t, so the m % 0 = m case never arises; % t then gives the cyclic position in Fin t as the source requires. Safe."
+    },
+    {
+      "declaration": "CyclicDeficiency.CyclicDeficiencyLe",
+      "kind": "nat_truncating_sub",
+      "justification": "len v - G.degree v: degree_le_arc_len (C10) proves G.degree v <= len v for every proper colouring and covering arc, so it never truncates and the summand is exactly |arc| - |S(v, alpha)|. Truncation could only have lowered the modelled def_c, which would strengthen the lower bounds C1-C4, C6, C7. Safe."
+    },
+    {
+      "declaration": "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc",
+      "kind": "modulo_operator",
+      "justification": "(start + j) % t under the explicit hypothesis ht : 1 <= t; start is unrestricted, but % t reduces it. Python exhaustive check t = 1..7 agrees. Safe."
+    },
+    {
+      "declaration": "CyclicDeficiency.degree_le_arc_len",
+      "kind": "modulo_operator",
+      "justification": "(start + j) % t under explicit ht : 1 <= t; the arc has len <= t distinct residues. Safe."
+    },
+    {
+      "declaration": "CyclicDeficiency.isCyclicInterval_iff_arc",
+      "kind": "modulo_operator",
+      "justification": "(start + j) % t under explicit ht : 1 <= t; Python exhaustive check t = 1..7 (254 sets) agrees. Safe."
+    }
+  ]
+}
