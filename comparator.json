@@ -15,7 +15,13 @@
     "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one",
     "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le",
     "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear",
-    "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc"
+    "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc",
+    "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper",
+    "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat",
+    "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_linear",
+    "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five",
+    "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_sandwich",
+    "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto"
   ],
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
   "enable_nanoda": false

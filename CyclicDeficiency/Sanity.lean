@@ -408,4 +408,37 @@ theorem cyclicDeficiencySet_add_le_iff_arc_ex :
   · exact ⟨0, by decide, by decide⟩
   · exact ⟨2, by decide, by decide⟩
 
+/-- Hypothesis-satisfiability witness for `cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five`. -/
+theorem cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five_nonvacuous :
+    ∃ (h : ℕ) (_ : 1 ≤ h) (_ : h ≤ 5), True :=
+  ⟨5, by decide, le_rfl, trivial⟩
+
+/-- Affirmative check for `cyclicDeficiency`: `def_c(G_1) = 0`. -/
+theorem cyclicDeficiency_ternaryTreeApex_one_eq_zero :
+    cyclicDeficiency (ternaryTreeApex 1) = 0 :=
+  Nat.eq_zero_of_le_zero (Nat.sInf_le cyclic_deficiency_ternaryTreeApex_one)
+
+/-- Affirmative check for `cyclicDeficiency`: `def_c(G_2) ≤ 1`. -/
+theorem cyclicDeficiency_ternaryTreeApex_two_le_one :
+    cyclicDeficiency (ternaryTreeApex 2) ≤ 1 := by
+  have h := (cyclic_deficiency_ternaryTreeApex_sandwich 2 le_rfl).2
+  norm_num at h
+  omega
+
+/-- Negative check for `cyclicDeficiency`: `def_c(G_8) ≥ 9844` (so `def_c(G_8) ≠ 9843`). -/
+theorem cyclicDeficiency_ternaryTreeApex_eight_ne :
+    cyclicDeficiency (ternaryTreeApex 8) ≠ 9843 := by
+  intro heq
+  have h := (cyclic_deficiency_ternaryTreeApex_sandwich 8 (by decide)).1
+  rw [heq] at h
+  norm_num at h
+
+/-- Concrete check at `h = 5`: `U_5 = 364 ≤ 365 = |V(G_5)|`. -/
+theorem cyclicDeficiency_ternaryTreeApex_five_le_364 :
+    cyclicDeficiency (ternaryTreeApex 5) ≤ 364 ∧ nVerts 5 = 365 := by
+  refine ⟨?_, by decide⟩
+  have h := (cyclic_deficiency_ternaryTreeApex_sandwich 5 (by decide)).2
+  norm_num at h
+  omega
+
 end CyclicDeficiency.Sanity

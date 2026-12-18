@@ -46,6 +46,12 @@
     },
     {
       "kind": "def",
+      "name": "CyclicDeficiency.cyclicDeficiency",
+      "type": "{n : ℕ} → (G : SimpleGraph (Fin n)) → [DecidableRel G.Adj] → ℕ",
+      "value": "fun {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] => sInf {d : ℕ | CyclicDeficiency.CyclicDeficiencyLe G d}"
+    },
+    {
+      "kind": "def",
       "name": "CyclicDeficiency.incidentColors",
       "type": "{n t : ℕ} → (G : SimpleGraph (Fin n)) → [DecidableRel G.Adj] → (Sym2 (Fin n) → Fin t) → Fin n → Finset (Fin t)",
       "value": "fun {n t : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (α : Sym2 (Fin n) → Fin t) (v : Fin n) =>\n  Finset.image (fun (u : Fin n) => α s(v, u)) (G.neighborFinset v)"
@@ -115,12 +121,35 @@
       "kind": "nat_truncating_sub"
     },
     {
+      "declaration": "CyclicDeficiency.cyclicDeficiency",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
       "declaration": "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc",
       "details": [
         "HMod.hMod",
         "HMod.hMod at Nat"
       ],
       "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
     },
     {
       "declaration": "CyclicDeficiency.degree_le_arc_len",
@@ -160,6 +189,25 @@
       "statement_typed": "∀ {t : ℕ}, 1 ≤ t → ∀ (A : Finset (Fin t)) (d : ℕ), (∃ (B : Finset (Fin t)), CyclicDeficiency.IsCyclicInterval (A ∪ B) ∧ B.card ≤ d) ↔ ∃ (start : ℕ), ∃ len ≤ t, (∀ x ∈ A, ∃ j < len, (↑x : ℕ) = (start + j) % t) ∧ len ≤ A.card + d"
     },
     {
+      "name": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_linear",
+      "statement": "∀ (h : ℕ), 1 ≤ h → ∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d ∧ 2 * d ≤ h * 3 ^ h",
+      "statement_sha256": "a4e8bd335a143e552a2f412792e503a814ccd85234a76918be668443a36ed1b8"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper",
+      "statement": "∀ (h : ℕ), 2 ≤ h → ∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d ∧ 72 * ↑d ≤ (36 * ↑h - 73) * 3 ^ h + 144 - 63 * (-1) ^ h",
+      "statement_sha256": "56b0bcae7764bffd49b8dcaa5b3becc12b116bfb7e93c62fde434ee1c7964f65",
+      "statement_typed": "∀ (h : ℕ), 2 ≤ h → ∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d ∧ 72 * (↑d : ℤ) ≤ (36 * (↑h : ℤ) - 73) * 3 ^ h + 144 - 63 * (-1) ^ h"
+    },
+    {
+      "name": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat",
+      "statement": "∀ (h : ℕ), 2 ≤ h → ∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d ∧ 72 * d + 73 * 3 ^ h ≤ 36 * h * 3 ^ h + if h % 2 = 0 then 81 else 207",
+      "statement_sha256": "9765883b6f9a08027e29a967f4e60b246e1ca14337d7f5c92bb04d40c7576056"
+    },
+    {
       "name": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ge",
       "statement": "∀ (h : ℕ), 1 ≤ h → ∀ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d → h * 3 ^ h + 5 ≤ 2 * d + 5 * 3 ^ h",
       "statement_sha256": "061e67c85df324ae44d7bf9dd09b63643e683e4ba187fea78c92a833e3b64d60"
@@ -175,6 +223,11 @@
       "statement_sha256": "28ff79cf563eacb61053c17508bdeb625da1e05abd115d5497df4081160511da"
     },
     {
+      "name": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five",
+      "statement": "∀ (h : ℕ), 1 ≤ h → h ≤ 5 → CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) (CyclicDeficiency.nVerts h)",
+      "statement_sha256": "ae84019ed8228c4c0156aefa9af905a720ba0efc7c6f2ea8d5302b9de0ff545e"
+    },
+    {
       "name": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one",
       "statement": "CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex 1) 0",
       "statement_sha256": "cd6caf28b7db1b8af8efc145d305a7fc9c7c836cdb4cbbc864c25a8fb54ab333"
@@ -183,6 +236,24 @@
       "name": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ratio",
       "statement": "∀ (h : ℕ), 1 ≤ h → ∀ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d → h * CyclicDeficiency.nVerts h < 3 * d + 6 * CyclicDeficiency.nVerts h",
       "statement_sha256": "c51fbf869c3e011626d44282b716b0b26480cf0d5472d8dbaa98e815d216c1e9"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_sandwich",
+      "statement": "∀ (h : ℕ), 2 ≤ h → 36 * (↑h - 5) * 3 ^ h + 180 ≤ 72 * ↑(CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex h)) ∧ 72 * ↑(CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex h)) ≤ (36 * ↑h - 73) * 3 ^ h + 144 - 63 * (-1) ^ h",
+      "statement_sha256": "748cf677daab092f7354c2231832e8784fbc4f4ac4c12eec41a9479be484bb8d",
+      "statement_typed": "∀ (h : ℕ), 2 ≤ h → 36 * ((↑h : ℤ) - 5) * 3 ^ h + 180 ≤ 72 * (↑(CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex h)) : ℤ) ∧ 72 * (↑(CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex h)) : ℤ) ≤ (36 * (↑h : ℤ) - 73) * 3 ^ h + 144 - 63 * (-1) ^ h"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto",
+      "statement": "Filter.Tendsto (fun (h : ℕ) => ↑(CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex h)) / (↑h * 3 ^ h)) Filter.atTop (nhds (1 / 2))",
+      "statement_sha256": "96d0aa8217a1fdb3743e7b739729cdd5c717e444b15272742644de849ef6f4fe",
+      "statement_typed": "Filter.Tendsto (fun (h : ℕ) => (↑(CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex h)) : ℝ) / ((↑h : ℝ) * 3 ^ h)) Filter.atTop (nhds (1 / 2))"
     },
     {
       "name": "CyclicDeficiency.degree_le_arc_len",

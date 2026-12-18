@@ -10,3 +10,4 @@ public import CyclicDeficiency.Basic
 public import CyclicDeficiency.Deficiency
 public import CyclicDeficiency.ArcEquiv
 public import CyclicDeficiency.MidpointUpper
+public import CyclicDeficiency.ExactAsymptoticUpper

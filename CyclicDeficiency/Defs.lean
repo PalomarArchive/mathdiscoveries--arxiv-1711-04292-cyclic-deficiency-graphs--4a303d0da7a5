@@ -10,6 +10,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Order.Interval.Set.OrdConnected
+public import Mathlib.Order.Lattice.Nat
 
 /-!
 # Definitions for the cyclic deficiency disproof and upper bound
@@ -86,5 +87,9 @@ def CyclicDeficiencyAddLe {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Ad
     ∃ B : Fin n → Finset (Fin t),
       (∀ v : Fin n, IsCyclicInterval (incidentColors G α v ∪ B v)) ∧
       (∑ v : Fin n, (B v).card) ≤ d
+/-- The exact cyclic deficiency `def_c(G)` of a finite simple graph `G`:
+the least `d : ℕ` satisfying `CyclicDeficiencyLe G d`. -/
+noncomputable def cyclicDeficiency {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℕ :=
+  sInf {d : ℕ | CyclicDeficiencyLe G d}
 
 end CyclicDeficiency

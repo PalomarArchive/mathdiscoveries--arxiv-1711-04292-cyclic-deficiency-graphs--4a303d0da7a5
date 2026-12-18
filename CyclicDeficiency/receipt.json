@@ -1,7 +1,8 @@
 {
   "status": "PASS",
   "verify_file": "CyclicDeficiency/Verify.lean",
-  "print_axioms_statements": 14,
+  "declarations_verified": 20,
+  "axioms_stdout_sha256": "74959212ab83c7ad6236d778797a45d6d079c536f99e57840e5f2a29dd61a389",
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -20,12 +21,28 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 30,
+      "line": 34,
       "kind": "nat_truncating_sub",
       "declaration": "CyclicDeficiency.CyclicDeficiencyLe",
       "snippet": "(∑ v : Fin n, (len v - G.degree v)) ≤ d",
       "details": [
         "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 85,
+      "kind": "junk_value_api",
+      "declaration": "CyclicDeficiency.cyclicDeficiency",
+      "api": "sInf",
+      "snippet": "sInf {d : ℕ | CyclicDeficiencyLe G d}",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
       ],
       "sources": [
         "static",
@@ -43,6 +60,57 @@
       ],
       "source": "kernel",
       "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 152,
+      "kind": "nat_truncating_sub",
+      "declaration": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper",
+      "snippet": "(72 : ℤ) * (d : ℤ) ≤ (36 * (h : ℤ) - 73) * (3 : ℤ) ^ h + 144 - 63 * (-1 : ℤ) ^ h",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge",
+      "line": null,
+      "kind": "modulo_operator",
+      "declaration": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 170,
+      "kind": "nat_truncating_sub",
+      "declaration": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_sandwich",
+      "snippet": "(36 * ((h : ℤ) - 5)) * (3 : ℤ) ^ h + 180 ≤",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 177,
+      "kind": "division_operator",
+      "declaration": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto",
+      "snippet": "(fun h : ℕ => (cyclicDeficiency (ternaryTreeApex h) : ℝ) / ((h : ℝ) * (3 : ℝ) ^ h))",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
         "kernel"
       ]
     },
@@ -81,645 +149,17 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 14,
-    "exact_lean_claims": 14,
+    "total_claims": 20,
+    "exact_lean_claims": 20,
     "lean_coverage_pct": 100.0,
     "counts_by_fidelity": {
-      "exact": 14,
+      "exact": 20,
       "weaker": 0,
       "different": 0,
       "unformalized": 0
     },
     "errors": []
   },
-  "target": "CyclicDeficiency",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "CyclicDeficiency/Sanity.lean",
-  "source_files": 8,
-  "sources_sha256": "2690f0fe1f21e57af4f733c868733220434e99802fe5b5f67fd66383ebc59100",
-  "per_file_sha256": {
-    "CyclicDeficiency.lean": "fb7e8bb28039372f82250a7a1a140ff569d2b9e4d21b67c5a6bba229ea3c786f",
-    "CyclicDeficiency/ArcEquiv.lean": "1afecf5fc4e14e2d66c4a2273f676b234f06060a5d37145a0dbda2365d5f5f02",
-    "CyclicDeficiency/Basic.lean": "3598b32a674e34a33ede0bba004b1beeab8b525c138143d9d0b10aae807ffc5d",
-    "CyclicDeficiency/Deficiency.lean": "8686b0743e732da563d7848c95fbd8e13e747f80b047ea0259f19139d7f1186c",
-    "CyclicDeficiency/Defs.lean": "8288f0447e1669979a259c5d078f977aa74f1885a5757898fc79fd5cc482605b",
-    "CyclicDeficiency/MidpointUpper.lean": "ed255dd95f0aaf72f30a218c092c1b3f02b77252e0741404198dcd555ea0fa54",
-    "CyclicDeficiency/Sanity.lean": "eb93e9c1582ccc77cba3b4887058f766a16402b00c200ddf6ed97eb4235ec17e",
-    "CyclicDeficiency/Verify.lean": "51c5c5ab86c7afdefdce9126a6fedd0aa49a8c116601569aa9af2aaf065aa21e"
-  },
-  "inputs_sha256": {
-    "CyclicDeficiency/Verify.lean": "51c5c5ab86c7afdefdce9126a6fedd0aa49a8c116601569aa9af2aaf065aa21e",
-    "CyclicDeficiency.lean": "fb7e8bb28039372f82250a7a1a140ff569d2b9e4d21b67c5a6bba229ea3c786f",
-    "CyclicDeficiency/ArcEquiv.lean": "1afecf5fc4e14e2d66c4a2273f676b234f06060a5d37145a0dbda2365d5f5f02",
-    "CyclicDeficiency/Basic.lean": "3598b32a674e34a33ede0bba004b1beeab8b525c138143d9d0b10aae807ffc5d",
-    "CyclicDeficiency/Deficiency.lean": "8686b0743e732da563d7848c95fbd8e13e747f80b047ea0259f19139d7f1186c",
-    "CyclicDeficiency/Defs.lean": "8288f0447e1669979a259c5d078f977aa74f1885a5757898fc79fd5cc482605b",
-    "CyclicDeficiency/MidpointUpper.lean": "ed255dd95f0aaf72f30a218c092c1b3f02b77252e0741404198dcd555ea0fa54",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "60fc603f17442e55b6a08b1f31e7b8ecd767dcb5fd95b6d20de67357910733d4"
-  },
-  "per_file_code_signatures": {
-    "CyclicDeficiency.lean": {
-      "code_sha256": "1b4d2fa3f250e9c9d220c0686983ae2a43790f34d02da807ec1d1c23de858a5c",
-      "code_lines": 6,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CyclicDeficiency/ArcEquiv.lean": {
-      "code_sha256": "3d008ca399afd39e3a3112e9b4ddff6a253c9f39a13ec8a17e2ff44a691519ef",
-      "code_lines": 364,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ],
-        [
-          220,
-          false,
-          "decl_doc"
-        ],
-        [
-          234,
-          false,
-          "decl_doc"
-        ],
-        [
-          311,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CyclicDeficiency/Basic.lean": {
-      "code_sha256": "ddff0ce3b47ee951e11f49e7ecde612c4bb861d9e3e3add4c535feb1a0818ad1",
-      "code_lines": 1171,
-      "doc_slots": [
-        [
-          15,
-          false,
-          "mod_doc"
-        ],
-        [
-          219,
-          false,
-          "decl_doc"
-        ],
-        [
-          226,
-          false,
-          "decl_doc"
-        ],
-        [
-          518,
-          false,
-          "decl_doc"
-        ],
-        [
-          798,
-          false,
-          "decl_doc"
-        ],
-        [
-          1139,
-          false,
-          "decl_doc"
-        ],
-        [
-          1146,
-          false,
-          "decl_doc"
-        ],
-        [
-          1160,
-          false,
-          "decl_doc"
-        ],
-        [
-          1165,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CyclicDeficiency/Deficiency.lean": {
-      "code_sha256": "8beeac469dab4c0d6284e6d897148e57b5f3008a6f5ea83341c50755d4d26d92",
-      "code_lines": 125,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          76,
-          false,
-          "decl_doc"
-        ],
-        [
-          121,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CyclicDeficiency/Defs.lean": {
-      "code_sha256": "d11b24fbb59be8473920d5630cda7bdcbda13f207f301b225b78f31723912c0e",
-      "code_lines": 51,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CyclicDeficiency/MidpointUpper.lean": {
-      "code_sha256": "5ed89898b27144a443e1dd42a2dfb8a269243d3dcf50a28632b99831053d4246",
-      "code_lines": 969,
-      "doc_slots": [
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          92,
-          false,
-          "decl_doc"
-        ],
-        [
-          280,
-          false,
-          "decl_doc"
-        ],
-        [
-          341,
-          false,
-          "decl_doc"
-        ],
-        [
-          343,
-          false,
-          "decl_doc"
-        ],
-        [
-          796,
-          false,
-          "decl_doc"
-        ],
-        [
-          848,
-          false,
-          "decl_doc"
-        ],
-        [
-          956,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CyclicDeficiency/Sanity.lean": {
-      "code_sha256": "8c6a3546e2cc989f4c4f97074f13b55a7bf8cc7145cee57133151bc2aa147ee6",
-      "code_lines": 284,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          73,
-          false,
-          "decl_doc"
-        ],
-        [
-          76,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          79,
-          false,
-          "decl_doc"
-        ],
-        [
-          80,
-          false,
-          "decl_doc"
-        ],
-        [
-          81,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ],
-        [
-          87,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          107,
-          false,
-          "decl_doc"
-        ],
-        [
-          112,
-          false,
-          "decl_doc"
-        ],
-        [
-          120,
-          false,
-          "decl_doc"
-        ],
-        [
-          127,
-          false,
-          "decl_doc"
-        ],
-        [
-          153,
-          false,
-          "decl_doc"
-        ],
-        [
-          155,
-          false,
-          "decl_doc"
-        ],
-        [
-          159,
-          false,
-          "decl_doc"
-        ],
-        [
-          161,
-          false,
-          "decl_doc"
-        ],
-        [
-          167,
-          false,
-          "decl_doc"
-        ],
-        [
-          170,
-          false,
-          "decl_doc"
-        ],
-        [
-          175,
-          false,
-          "decl_doc"
-        ],
-        [
-          182,
-          false,
-          "decl_doc"
-        ],
-        [
-          193,
-          false,
-          "decl_doc"
-        ],
-        [
-          216,
-          false,
-          "decl_doc"
-        ],
-        [
-          239,
-          false,
-          "decl_doc"
-        ],
-        [
-          242,
-          false,
-          "decl_doc"
-        ],
-        [
-          246,
-          false,
-          "decl_doc"
-        ],
-        [
-          249,
-          false,
-          "decl_doc"
-        ],
-        [
-          252,
-          false,
-          "decl_doc"
-        ],
-        [
-          259,
-          false,
-          "decl_doc"
-        ],
-        [
-          262,
-          false,
-          "decl_doc"
-        ],
-        [
-          265,
-          false,
-          "decl_doc"
-        ],
-        [
-          270,
-          false,
-          "decl_doc"
-        ],
-        [
-          273,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "CyclicDeficiency/Verify.lean": {
-      "code_sha256": "2e6e2c2b48ba2f27778c81a63b2afa31b4e99215c31fc99a2ef61e2e1f468e5f",
-      "code_lines": 16,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "60fc603f17442e55b6a08b1f31e7b8ecd767dcb5fd95b6d20de67357910733d4",
-    "lakefile.toml": "bb45c44ad25b6ea4a8032b35929d105d18a920b3638c94e1046c373b7a9feddb"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "CyclicDeficiency.Sanity.isProperEdgeColoring_bot",
-      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ratio_one",
-      "CyclicDeficiency.Sanity.not_cyclic_deficiency_ternaryTreeApex_nine",
-      "CyclicDeficiency.Sanity.ternaryTreeApex_one_symm_loopless",
-      "CyclicDeficiency.Sanity.cyclicDeficiencyAddLe_k3_zero",
-      "CyclicDeficiency.Sanity.nTree_two",
-      "CyclicDeficiency.Sanity.nTree_two_ne",
-      "CyclicDeficiency.Sanity.cyclic_deficiency_le_sum",
-      "CyclicDeficiency.Sanity.cyclic_deficiency_k3_zero",
-      "CyclicDeficiency.Sanity.isCyclicInterval_nonadj_neg",
-      "CyclicDeficiency.Sanity.ternaryTreeApex_two_degrees",
-      "CyclicDeficiency.Sanity.repunit3_two_ne",
-      "CyclicDeficiency.Sanity.not_cyclicDeficiencyAddLe_g8",
-      "CyclicDeficiency.Sanity.nInternal_two",
-      "CyclicDeficiency.Sanity.pendant_adj_inl_inr",
-      "CyclicDeficiency.Sanity.nVerts_eight",
-      "CyclicDeficiency.Sanity.isCyclicInterval_iff_arc_nonvacuous",
-      "CyclicDeficiency.Sanity.nInternal_two_ne",
-      "CyclicDeficiency.Sanity.deficiency_bot_zero",
-      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_linear_nonvacuous",
-      "CyclicDeficiency.Sanity.not_isProperEdgeColoring_top_const",
-      "CyclicDeficiency.Sanity.addPendants_bot_not_adj",
-      "CyclicDeficiency.Sanity.nVerts_one",
-      "CyclicDeficiency.Sanity.incidentColors_k3_pos",
-      "CyclicDeficiency.Sanity.incidentColors_k3_neg",
-      "CyclicDeficiency.Sanity.degree_le_arc_len_nonvacuous",
-      "CyclicDeficiency.Sanity.not_isIntervalColoring_k3_const",
-      "CyclicDeficiency.Sanity.cyclicDeficiencyLe_of_deficiencyLe_nonvacuous",
-      "CyclicDeficiency.Sanity.repunit3_two",
-      "CyclicDeficiency.Sanity.pendant_adj_inl_inl",
-      "CyclicDeficiency.Sanity.deficiency_k2_zero",
-      "CyclicDeficiency.Sanity.cyclic_deficiency_bot_zero",
-      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_nonvacuous",
-      "CyclicDeficiency.Sanity.cyclicDeficiencyLe_iff_addLe_nonvacuous",
-      "CyclicDeficiency.Sanity.cyclicDeficiencySet_add_le_iff_arc_nonvacuous",
-      "CyclicDeficiency.Sanity.not_deficiency_ternaryTreeApex_nine",
-      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_one",
-      "CyclicDeficiency.Sanity.cyclic_deficiency_k2_zero",
-      "CyclicDeficiency.Sanity.isIntervalColoring_k2_const",
-      "CyclicDeficiency.Sanity.not_cyclic_deficiency_ternaryTreeApex_nonvacuous",
-      "CyclicDeficiency.Sanity.ternaryTreeApex_one_adj",
-      "CyclicDeficiency.Sanity.addPendants_one_adj",
-      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nonvacuous",
-      "CyclicDeficiency.Sanity.cyclic_deficiency_k3_le_three",
-      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_two_le_four",
-      "CyclicDeficiency.Sanity.isCyclicInterval_wrap_pos",
-      "CyclicDeficiency.Sanity.cyclicDeficiencySet_add_le_iff_arc_ex"
-    ],
-    "nonvacuous_witnesses": 9,
-    "positive_tests": 26,
-    "negative_tests": 11,
-    "errors": []
-  },
-  "declarations_verified": 14,
-  "axioms_stdout_sha256": "5166c352c87fabd12a5937f8c7dd19a116a6acc6ece8407390c417c9444b43eb",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -736,9 +176,15 @@
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one": "CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex 1) 0",
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le": "∀ (h : Nat),   instLENat.le 2 h →     Exists fun d =>       And (CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d)         (instLENat.le (instHAdd.hAdd (instHMul.hMul 6 d) (instHMul.hMul 7 (instHPow.hPow 3 h)))           (instHAdd.hAdd (instHMul.hMul (instHMul.hMul 4 h) (instHPow.hPow 3 h)) 15))",
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear": "∀ (h : Nat),   instLENat.le 1 h →     Exists fun d =>       And (CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d)         (instLENat.le (instHMul.hMul 3 d) (instHMul.hMul (instHMul.hMul 2 h) (instHPow.hPow 3 h)))",
-      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "∀ {t : Nat},   instLENat.le 1 t →     ∀ (A : Finset (Fin t)) (d : Nat),       Iff (Exists fun B => And (CyclicDeficiency.IsCyclicInterval (Finset.instUnion.union A B)) (instLENat.le B.card d))         (Exists fun start =>           Exists fun len =>             And (instLENat.le len t)               (And                 (∀ (x : Fin t),                   SetLike.instMembership.mem A x →                     Exists fun j => And (instLTNat.lt j len) (Eq x.val (instHMod.hMod (instHAdd.hAdd start j) t)))                 (instLENat.le len (instHAdd.hAdd A.card d))))"
+      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "∀ {t : Nat},   instLENat.le 1 t →     ∀ (A : Finset (Fin t)) (d : Nat),       Iff (Exists fun B => And (CyclicDeficiency.IsCyclicInterval (Finset.instUnion.union A B)) (instLENat.le B.card d))         (Exists fun start =>           Exists fun len =>             And (instLENat.le len t)               (And                 (∀ (x : Fin t),                   SetLike.instMembership.mem A x →                     Exists fun j => And (instLTNat.lt j len) (Eq x.val (instHMod.hMod (instHAdd.hAdd start j) t)))                 (instLENat.le len (instHAdd.hAdd A.card d))))",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper": "∀ (h : Nat),   instLENat.le 2 h →     Exists fun d =>       And (CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d)         (Int.instLEInt.le (instHMul.hMul 72 d.cast)           (instHSub.hSub             (instHAdd.hAdd (instHMul.hMul (instHSub.hSub (instHMul.hMul 36 h.cast) 73) (instHPow.hPow 3 h)) 144)             (instHMul.hMul 63 (instHPow.hPow (-1) h))))",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat": "∀ (h : Nat),   instLENat.le 2 h →     Exists fun d =>       And (CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d)         (instLENat.le (instHAdd.hAdd (instHMul.hMul 72 d) (instHMul.hMul 73 (instHPow.hPow 3 h)))           (instHAdd.hAdd (instHMul.hMul (instHMul.hMul 36 h) (instHPow.hPow 3 h))             (ite (Eq (instHMod.hMod h 2) 0) 81 207)))",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_linear": "∀ (h : Nat),   instLENat.le 1 h →     Exists fun d =>       And (CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d)         (instLENat.le (instHMul.hMul 2 d) (instHMul.hMul h (instHPow.hPow 3 h)))",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five": "∀ (h : Nat),   instLENat.le 1 h →     instLENat.le h 5 →       CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) (CyclicDeficiency.nVerts h)",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_sandwich": "∀ (h : Nat),   instLENat.le 2 h →     And       (Int.instLEInt.le         (instHAdd.hAdd (instHMul.hMul (instHMul.hMul 36 (instHSub.hSub h.cast 5)) (instHPow.hPow 3 h)) 180)         (instHMul.hMul 72 (CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex h)).cast))       (Int.instLEInt.le (instHMul.hMul 72 (CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex h)).cast)         (instHSub.hSub           (instHAdd.hAdd (instHMul.hMul (instHSub.hSub (instHMul.hMul 36 h.cast) 73) (instHPow.hPow 3 h)) 144)           (instHMul.hMul 63 (instHPow.hPow (-1) h))))",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto": "Filter.Tendsto   (fun h =>     instHDiv.hDiv (CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex h)).cast       (instHMul.hMul h.cast (instHPow.hPow 3 h)))   Filter.atTop (nhds (1 / 2))"
     },
-    "verify_axiom_queries_count": 14,
+    "verify_axiom_queries_count": 20,
     "trusted_definition_surface": [
       "CyclicDeficiency.CyclicDeficiencyAddLe (CyclicDeficiency.Defs)",
       "CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.Defs)",
@@ -749,6 +195,7 @@
       "CyclicDeficiency.addPendants (CyclicDeficiency.Defs)",
       "CyclicDeficiency.addPendants._sparseCasesOn_1 (CyclicDeficiency.Defs)",
       "CyclicDeficiency.addPendants.match_1 (CyclicDeficiency.Defs)",
+      "CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.Defs)",
       "CyclicDeficiency.incidentColors (CyclicDeficiency.Defs)",
       "CyclicDeficiency.instDecidableRelTernaryTreeApex (CyclicDeficiency.Defs)",
       "CyclicDeficiency.nInternal (CyclicDeficiency.Defs)",
@@ -759,10 +206,10 @@
       "CyclicDeficiency.repunit3.match_1 (CyclicDeficiency.Defs)",
       "CyclicDeficiency.ternaryTreeApex (CyclicDeficiency.Defs)"
     ],
-    "custom_definition_count": 18,
-    "spec_comparator_checked": 32,
-    "spec_comparator_theorems_checked": 14,
-    "spec_comparator_definitions_checked": 18,
+    "custom_definition_count": 19,
+    "spec_comparator_checked": 39,
+    "spec_comparator_theorems_checked": 20,
+    "spec_comparator_definitions_checked": 19,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -783,7 +230,13 @@
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one": "CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex 1) 0",
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le": "∀ (h : ℕ), 2 ≤ h → ∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d ∧ 6 * d + 7 * 3 ^ h ≤ 4 * h * 3 ^ h + 15",
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear": "∀ (h : ℕ), 1 ≤ h → ∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d ∧ 3 * d ≤ 2 * h * 3 ^ h",
-      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "∀ {t : ℕ}, 1 ≤ t → ∀ (A : Finset (Fin t)) (d : ℕ), (∃ (B : Finset (Fin t)), CyclicDeficiency.IsCyclicInterval (A ∪ B) ∧ B.card ≤ d) ↔ ∃ (start : ℕ), ∃ len ≤ t, (∀ x ∈ A, ∃ j < len, ↑x = (start + j) % t) ∧ len ≤ A.card + d"
+      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "∀ {t : ℕ}, 1 ≤ t → ∀ (A : Finset (Fin t)) (d : ℕ), (∃ (B : Finset (Fin t)), CyclicDeficiency.IsCyclicInterval (A ∪ B) ∧ B.card ≤ d) ↔ ∃ (start : ℕ), ∃ len ≤ t, (∀ x ∈ A, ∃ j < len, ↑x = (start + j) % t) ∧ len ≤ A.card + d",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper": "∀ (h : ℕ), 2 ≤ h → ∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d ∧ 72 * ↑d ≤ (36 * ↑h - 73) * 3 ^ h + 144 - 63 * (-1) ^ h",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat": "∀ (h : ℕ), 2 ≤ h → ∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d ∧ 72 * d + 73 * 3 ^ h ≤ 36 * h * 3 ^ h + if h % 2 = 0 then 81 else 207",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_linear": "∀ (h : ℕ), 1 ≤ h → ∃ (d : ℕ), CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) d ∧ 2 * d ≤ h * 3 ^ h",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five": "∀ (h : ℕ), 1 ≤ h → h ≤ 5 → CyclicDeficiency.CyclicDeficiencyLe (CyclicDeficiency.ternaryTreeApex h) (CyclicDeficiency.nVerts h)",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_sandwich": "∀ (h : ℕ), 2 ≤ h → 36 * (↑h - 5) * 3 ^ h + 180 ≤ 72 * ↑(CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex h)) ∧ 72 * ↑(CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex h)) ≤ (36 * ↑h - 73) * 3 ^ h + 144 - 63 * (-1) ^ h",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto": "Filter.Tendsto (fun (h : ℕ) => ↑(CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex h)) / (↑h * 3 ^ h)) Filter.atTop (nhds (1 / 2))"
     },
     "statement_sha256": {
       "CyclicDeficiency.not_cyclic_deficiency_le_card_vertices": "a7791d2ce8506eb0acbf2cfb776eb0b64557ac846c6c6507d6057c30d29b1670",
@@ -799,7 +252,13 @@
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one": "cd6caf28b7db1b8af8efc145d305a7fc9c7c836cdb4cbbc864c25a8fb54ab333",
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le": "f04a39004f8e24af9019905ccaad12cea716906cf88ddde7f0544a5acf11f200",
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear": "28ff79cf563eacb61053c17508bdeb625da1e05abd115d5497df4081160511da",
-      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "cc454bc3fad66957959b840456bf099afe0c3a34a0b8b7c781b643072733a86f"
+      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "cc454bc3fad66957959b840456bf099afe0c3a34a0b8b7c781b643072733a86f",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper": "56b0bcae7764bffd49b8dcaa5b3becc12b116bfb7e93c62fde434ee1c7964f65",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat": "9765883b6f9a08027e29a967f4e60b246e1ca14337d7f5c92bb04d40c7576056",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_linear": "a4e8bd335a143e552a2f412792e503a814ccd85234a76918be668443a36ed1b8",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five": "ae84019ed8228c4c0156aefa9af905a720ba0efc7c6f2ea8d5302b9de0ff545e",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_sandwich": "748cf677daab092f7354c2231832e8784fbc4f4ac4c12eec41a9479be484bb8d",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto": "96d0aa8217a1fdb3743e7b739729cdd5c717e444b15272742644de849ef6f4fe"
     },
     "binders": {
       "CyclicDeficiency.not_cyclic_deficiency_le_card_vertices": 0,
@@ -815,7 +274,13 @@
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one": 0,
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le": 2,
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear": 2,
-      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": 4
+      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": 4,
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper": 2,
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat": 2,
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_linear": 2,
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five": 3,
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_sandwich": 2,
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto": 0
     },
     "witness_coverage": {
       "CyclicDeficiency.not_cyclic_deficiency_le_card_vertices": "inapplicable",
@@ -831,7 +296,13 @@
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one": "inapplicable",
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le": "required",
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear": "required",
-      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "required"
+      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "required",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper": "required",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat": "required",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_linear": "required",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five": "required",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_sandwich": "required",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto": "inapplicable"
     },
     "nonvacuity": {
       "CyclicDeficiency.not_cyclic_deficiency_le_card_vertices": "True",
@@ -847,7 +318,13 @@
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one": "True",
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le": "∃ (h : ℕ) (_ : 2 ≤ h), True",
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear": "∃ (h : ℕ) (_ : 1 ≤ h), True",
-      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "∃ (t : ℕ) (_ : 1 ≤ t) (A : Finset (Fin t)) (d : ℕ), True"
+      "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": "∃ (t : ℕ) (_ : 1 ≤ t) (A : Finset (Fin t)) (d : ℕ), True",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper": "∃ (h : ℕ) (_ : 2 ≤ h), True",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat": "∃ (h : ℕ) (_ : 2 ≤ h), True",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_linear": "∃ (h : ℕ) (_ : 1 ≤ h), True",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five": "∃ (h : ℕ) (_ : 1 ≤ h) (_ : h ≤ 5), True",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_sandwich": "∃ (h : ℕ) (_ : 2 ≤ h), True",
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto": "True"
     },
     "witnesses": {
       "CyclicDeficiency.cyclicDeficiencyLe_iff_addLe": [
@@ -859,6 +336,15 @@
       "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc": [
         "CyclicDeficiency.Sanity.cyclicDeficiencySet_add_le_iff_arc_nonvacuous"
       ],
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_linear": [
+        "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_linear_nonvacuous"
+      ],
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper": [
+        "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nonvacuous"
+      ],
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat": [
+        "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nonvacuous"
+      ],
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ge": [
         "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_nonvacuous"
       ],
@@ -868,10 +354,17 @@
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear": [
         "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_linear_nonvacuous"
       ],
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five": [
+        "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five_nonvacuous"
+      ],
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_one": [],
       "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_ratio": [
         "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_nonvacuous"
       ],
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_sandwich": [
+        "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nonvacuous"
+      ],
+      "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto": [],
       "CyclicDeficiency.degree_le_arc_len": [
         "CyclicDeficiency.Sanity.degree_le_arc_len_nonvacuous"
       ],
@@ -901,7 +394,8 @@
       "CyclicDeficiency.IsIntervalColoring",
       "CyclicDeficiency.IsCyclicInterval",
       "CyclicDeficiency.CyclicDeficiencyAddLe",
-      "CyclicDeficiency.incidentColors"
+      "CyclicDeficiency.incidentColors",
+      "CyclicDeficiency.cyclicDeficiency"
     ],
     "domain_model_surface": [
       "CyclicDeficiency.CyclicDeficiencyLe",
@@ -916,7 +410,8 @@
       "CyclicDeficiency.IsIntervalColoring",
       "CyclicDeficiency.IsCyclicInterval",
       "CyclicDeficiency.CyclicDeficiencyAddLe",
-      "CyclicDeficiency.incidentColors"
+      "CyclicDeficiency.incidentColors",
+      "CyclicDeficiency.cyclicDeficiency"
     ],
     "footguns": [
       {
@@ -943,11 +438,43 @@
       {
         "file": "Challenge",
         "line": null,
+        "kind": "junk_value_api",
+        "declaration": "CyclicDeficiency.cyclicDeficiency",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
         "kind": "modulo_operator",
         "declaration": "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc",
         "details": [
           "HMod.hMod",
           "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "modulo_operator",
+        "declaration": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat",
+        "details": [
+          "HMod.hMod",
+          "HMod.hMod at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
         ],
         "source": "kernel"
       },
@@ -1084,6 +611,23 @@
         "bad_axioms": [],
         "class": "affirmative",
         "constants": [
+          "CyclicDeficiency.cyclicDeficiency",
+          "CyclicDeficiency.nVerts",
+          "CyclicDeficiency.ternaryTreeApex",
+          "CyclicDeficiency.instDecidableRelTernaryTreeApex"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclicDeficiency_ternaryTreeApex_one_eq_zero",
+        "statement": "CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex 1) = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
           "CyclicDeficiency.CyclicDeficiencyLe"
         ],
         "name": "CyclicDeficiency.Sanity.cyclic_deficiency_le_sum",
@@ -1144,6 +688,31 @@
         ],
         "name": "CyclicDeficiency.Sanity.repunit3_two_ne",
         "statement": "CyclicDeficiency.repunit3 2 ≠ 5"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five_nonvacuous",
+        "statement": "∃ (h : ℕ) (_ : 1 ≤ h) (_ : h ≤ 5), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.cyclicDeficiency",
+          "CyclicDeficiency.nVerts",
+          "CyclicDeficiency.ternaryTreeApex",
+          "CyclicDeficiency.instDecidableRelTernaryTreeApex"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclicDeficiency_ternaryTreeApex_five_le_364",
+        "statement": "CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex 5) ≤ 364 ∧ CyclicDeficiency.nVerts 5 = 365"
       },
       {
         "axioms": [
@@ -1265,6 +834,23 @@
         ],
         "name": "CyclicDeficiency.Sanity.addPendants_bot_not_adj",
         "statement": "∀ (n : ℕ) (a b : Fin n ⊕ (v : Fin n) × Fin ((fun (x : Fin n) => 0) v)), ¬(CyclicDeficiency.addPendants ⊥ fun (x : Fin n) => 0).Adj a b"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "CyclicDeficiency.cyclicDeficiency",
+          "CyclicDeficiency.nVerts",
+          "CyclicDeficiency.ternaryTreeApex",
+          "CyclicDeficiency.instDecidableRelTernaryTreeApex"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclicDeficiency_ternaryTreeApex_two_le_one",
+        "statement": "CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex 2) ≤ 1"
       },
       {
         "axioms": [],
@@ -1585,6 +1171,23 @@
           "Quot.sound"
         ],
         "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "CyclicDeficiency.cyclicDeficiency",
+          "CyclicDeficiency.nVerts",
+          "CyclicDeficiency.ternaryTreeApex",
+          "CyclicDeficiency.instDecidableRelTernaryTreeApex"
+        ],
+        "name": "CyclicDeficiency.Sanity.cyclicDeficiency_ternaryTreeApex_eight_ne",
+        "statement": "CyclicDeficiency.cyclicDeficiency (CyclicDeficiency.ternaryTreeApex 8) ≠ 9843"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
         "class": "affirmative",
         "constants": [
           "CyclicDeficiency.IsCyclicInterval"
@@ -1612,6 +1215,9 @@
         "CyclicDeficiency.Sanity.addPendants_one_adj",
         "CyclicDeficiency.Sanity.cyclicDeficiencyAddLe_k3_zero",
         "CyclicDeficiency.Sanity.cyclicDeficiencySet_add_le_iff_arc_ex",
+        "CyclicDeficiency.Sanity.cyclicDeficiency_ternaryTreeApex_five_le_364",
+        "CyclicDeficiency.Sanity.cyclicDeficiency_ternaryTreeApex_one_eq_zero",
+        "CyclicDeficiency.Sanity.cyclicDeficiency_ternaryTreeApex_two_le_one",
         "CyclicDeficiency.Sanity.cyclic_deficiency_bot_zero",
         "CyclicDeficiency.Sanity.cyclic_deficiency_k2_zero",
         "CyclicDeficiency.Sanity.cyclic_deficiency_k3_le_three",
@@ -1638,6 +1244,7 @@
       ],
       "negative": [
         "CyclicDeficiency.Sanity.addPendants_bot_not_adj",
+        "CyclicDeficiency.Sanity.cyclicDeficiency_ternaryTreeApex_eight_ne",
         "CyclicDeficiency.Sanity.incidentColors_k3_neg",
         "CyclicDeficiency.Sanity.isCyclicInterval_nonadj_neg",
         "CyclicDeficiency.Sanity.nInternal_two_ne",
@@ -1650,5 +1257,788 @@
         "CyclicDeficiency.Sanity.repunit3_two_ne"
       ]
     }
-  }
+  },
+  "target": "CyclicDeficiency",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "CyclicDeficiency/Sanity.lean",
+  "source_files": 9,
+  "sources_sha256": "6ad3175cb0e597ac1464e9eb8b4a53249c0f2865ee131375e591382c1677e607",
+  "per_file_sha256": {
+    "CyclicDeficiency.lean": "ee89b27eabdea91fd9b484a83d9f6c4898ae5fb92063dc0781dd4cbb89d7aa6d",
+    "CyclicDeficiency/ArcEquiv.lean": "1afecf5fc4e14e2d66c4a2273f676b234f06060a5d37145a0dbda2365d5f5f02",
+    "CyclicDeficiency/Basic.lean": "3598b32a674e34a33ede0bba004b1beeab8b525c138143d9d0b10aae807ffc5d",
+    "CyclicDeficiency/Deficiency.lean": "8686b0743e732da563d7848c95fbd8e13e747f80b047ea0259f19139d7f1186c",
+    "CyclicDeficiency/Defs.lean": "7c1a5ea4a40cb5930ad97b059548af8fec3662b1539a4861c1ab4c28f55b6656",
+    "CyclicDeficiency/ExactAsymptoticUpper.lean": "3f4e7271894963d44b9f85b36e3e606a659b9db1e349d35b1018777c184bd5e1",
+    "CyclicDeficiency/MidpointUpper.lean": "ed255dd95f0aaf72f30a218c092c1b3f02b77252e0741404198dcd555ea0fa54",
+    "CyclicDeficiency/Sanity.lean": "0aea30a3e947e2d8553d365ae198cb083906976197af25323783c733f4125a06",
+    "CyclicDeficiency/Verify.lean": "89e14b25408ae758bf221dd445216ae1af3258150287f65c1c160aa6cdaf539c"
+  },
+  "inputs_sha256": {
+    "CyclicDeficiency/Verify.lean": "89e14b25408ae758bf221dd445216ae1af3258150287f65c1c160aa6cdaf539c",
+    "CyclicDeficiency.lean": "ee89b27eabdea91fd9b484a83d9f6c4898ae5fb92063dc0781dd4cbb89d7aa6d",
+    "CyclicDeficiency/ArcEquiv.lean": "1afecf5fc4e14e2d66c4a2273f676b234f06060a5d37145a0dbda2365d5f5f02",
+    "CyclicDeficiency/Basic.lean": "3598b32a674e34a33ede0bba004b1beeab8b525c138143d9d0b10aae807ffc5d",
+    "CyclicDeficiency/Deficiency.lean": "8686b0743e732da563d7848c95fbd8e13e747f80b047ea0259f19139d7f1186c",
+    "CyclicDeficiency/Defs.lean": "7c1a5ea4a40cb5930ad97b059548af8fec3662b1539a4861c1ab4c28f55b6656",
+    "CyclicDeficiency/ExactAsymptoticUpper.lean": "3f4e7271894963d44b9f85b36e3e606a659b9db1e349d35b1018777c184bd5e1",
+    "CyclicDeficiency/MidpointUpper.lean": "ed255dd95f0aaf72f30a218c092c1b3f02b77252e0741404198dcd555ea0fa54",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "60fc603f17442e55b6a08b1f31e7b8ecd767dcb5fd95b6d20de67357910733d4"
+  },
+  "per_file_code_signatures": {
+    "CyclicDeficiency.lean": {
+      "code_sha256": "4ce6ecef564c5f671585cc958803eea8880cdc9dbea8c9588e66b37d08931cf5",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/ArcEquiv.lean": {
+      "code_sha256": "3d008ca399afd39e3a3112e9b4ddff6a253c9f39a13ec8a17e2ff44a691519ef",
+      "code_lines": 364,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          234,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/Basic.lean": {
+      "code_sha256": "ddff0ce3b47ee951e11f49e7ecde612c4bb861d9e3e3add4c535feb1a0818ad1",
+      "code_lines": 1171,
+      "doc_slots": [
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          219,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ],
+        [
+          518,
+          false,
+          "decl_doc"
+        ],
+        [
+          798,
+          false,
+          "decl_doc"
+        ],
+        [
+          1139,
+          false,
+          "decl_doc"
+        ],
+        [
+          1146,
+          false,
+          "decl_doc"
+        ],
+        [
+          1160,
+          false,
+          "decl_doc"
+        ],
+        [
+          1165,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/Deficiency.lean": {
+      "code_sha256": "8beeac469dab4c0d6284e6d897148e57b5f3008a6f5ea83341c50755d4d26d92",
+      "code_lines": 125,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/Defs.lean": {
+      "code_sha256": "64731ec1fe5deacd0886a9bf5bf6d538ec05c51dc2da3fd4cbe4497834722a4a",
+      "code_lines": 54,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/ExactAsymptoticUpper.lean": {
+      "code_sha256": "ee2b03a01ecc95ec147629635a6521400cb9a87c3966b03d024849878acc7422",
+      "code_lines": 1244,
+      "doc_slots": [
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          362,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "decl_doc"
+        ],
+        [
+          404,
+          false,
+          "decl_doc"
+        ],
+        [
+          451,
+          false,
+          "decl_doc"
+        ],
+        [
+          479,
+          false,
+          "decl_doc"
+        ],
+        [
+          516,
+          false,
+          "decl_doc"
+        ],
+        [
+          543,
+          false,
+          "decl_doc"
+        ],
+        [
+          586,
+          false,
+          "decl_doc"
+        ],
+        [
+          729,
+          false,
+          "decl_doc"
+        ],
+        [
+          741,
+          false,
+          "decl_doc"
+        ],
+        [
+          935,
+          false,
+          "decl_doc"
+        ],
+        [
+          973,
+          false,
+          "decl_doc"
+        ],
+        [
+          995,
+          false,
+          "decl_doc"
+        ],
+        [
+          1124,
+          false,
+          "decl_doc"
+        ],
+        [
+          1131,
+          false,
+          "decl_doc"
+        ],
+        [
+          1149,
+          false,
+          "decl_doc"
+        ],
+        [
+          1163,
+          false,
+          "decl_doc"
+        ],
+        [
+          1181,
+          false,
+          "decl_doc"
+        ],
+        [
+          1199,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/MidpointUpper.lean": {
+      "code_sha256": "5ed89898b27144a443e1dd42a2dfb8a269243d3dcf50a28632b99831053d4246",
+      "code_lines": 969,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          341,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          796,
+          false,
+          "decl_doc"
+        ],
+        [
+          848,
+          false,
+          "decl_doc"
+        ],
+        [
+          956,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/Sanity.lean": {
+      "code_sha256": "58f807b430513185251a1f3dcaadce0281f14010a575a370566fa3ef098d3465",
+      "code_lines": 307,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          182,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          283,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          294,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "CyclicDeficiency/Verify.lean": {
+      "code_sha256": "f220ef51ef52cd5d6d40664a94b166b3f61ae90171e5dbaa8ed0a1159a77269c",
+      "code_lines": 22,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "60fc603f17442e55b6a08b1f31e7b8ecd767dcb5fd95b6d20de67357910733d4",
+    "lakefile.toml": "bb45c44ad25b6ea4a8032b35929d105d18a920b3638c94e1046c373b7a9feddb"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "CyclicDeficiency.Sanity.isProperEdgeColoring_bot",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ratio_one",
+      "CyclicDeficiency.Sanity.not_cyclic_deficiency_ternaryTreeApex_nine",
+      "CyclicDeficiency.Sanity.ternaryTreeApex_one_symm_loopless",
+      "CyclicDeficiency.Sanity.cyclicDeficiencyAddLe_k3_zero",
+      "CyclicDeficiency.Sanity.nTree_two",
+      "CyclicDeficiency.Sanity.nTree_two_ne",
+      "CyclicDeficiency.Sanity.cyclicDeficiency_ternaryTreeApex_one_eq_zero",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_le_sum",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_k3_zero",
+      "CyclicDeficiency.Sanity.isCyclicInterval_nonadj_neg",
+      "CyclicDeficiency.Sanity.ternaryTreeApex_two_degrees",
+      "CyclicDeficiency.Sanity.repunit3_two_ne",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five_nonvacuous",
+      "CyclicDeficiency.Sanity.cyclicDeficiency_ternaryTreeApex_five_le_364",
+      "CyclicDeficiency.Sanity.not_cyclicDeficiencyAddLe_g8",
+      "CyclicDeficiency.Sanity.nInternal_two",
+      "CyclicDeficiency.Sanity.pendant_adj_inl_inr",
+      "CyclicDeficiency.Sanity.nVerts_eight",
+      "CyclicDeficiency.Sanity.isCyclicInterval_iff_arc_nonvacuous",
+      "CyclicDeficiency.Sanity.nInternal_two_ne",
+      "CyclicDeficiency.Sanity.deficiency_bot_zero",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_linear_nonvacuous",
+      "CyclicDeficiency.Sanity.not_isProperEdgeColoring_top_const",
+      "CyclicDeficiency.Sanity.addPendants_bot_not_adj",
+      "CyclicDeficiency.Sanity.cyclicDeficiency_ternaryTreeApex_two_le_one",
+      "CyclicDeficiency.Sanity.nVerts_one",
+      "CyclicDeficiency.Sanity.incidentColors_k3_pos",
+      "CyclicDeficiency.Sanity.incidentColors_k3_neg",
+      "CyclicDeficiency.Sanity.degree_le_arc_len_nonvacuous",
+      "CyclicDeficiency.Sanity.not_isIntervalColoring_k3_const",
+      "CyclicDeficiency.Sanity.cyclicDeficiencyLe_of_deficiencyLe_nonvacuous",
+      "CyclicDeficiency.Sanity.repunit3_two",
+      "CyclicDeficiency.Sanity.pendant_adj_inl_inl",
+      "CyclicDeficiency.Sanity.deficiency_k2_zero",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_bot_zero",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_nonvacuous",
+      "CyclicDeficiency.Sanity.cyclicDeficiencyLe_iff_addLe_nonvacuous",
+      "CyclicDeficiency.Sanity.cyclicDeficiencySet_add_le_iff_arc_nonvacuous",
+      "CyclicDeficiency.Sanity.not_deficiency_ternaryTreeApex_nine",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_one",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_k2_zero",
+      "CyclicDeficiency.Sanity.isIntervalColoring_k2_const",
+      "CyclicDeficiency.Sanity.not_cyclic_deficiency_ternaryTreeApex_nonvacuous",
+      "CyclicDeficiency.Sanity.ternaryTreeApex_one_adj",
+      "CyclicDeficiency.Sanity.addPendants_one_adj",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nonvacuous",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_k3_le_three",
+      "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_two_le_four",
+      "CyclicDeficiency.Sanity.cyclicDeficiency_ternaryTreeApex_eight_ne",
+      "CyclicDeficiency.Sanity.isCyclicInterval_wrap_pos",
+      "CyclicDeficiency.Sanity.cyclicDeficiencySet_add_le_iff_arc_ex"
+    ],
+    "nonvacuous_witnesses": 10,
+    "positive_tests": 29,
+    "negative_tests": 12,
+    "errors": []
+  },
+  "axioms_out": "CyclicDeficiency/axioms.out"
 }

@@ -10,7 +10,7 @@ public import CyclicDeficiency
 /-!
 # Axiom verification (`CyclicDeficiency.Verify`)
 
-Queries the fourteen explicitly listed theorems compared in `comparator.json` via `#print axioms`.
+Queries the twenty explicitly listed theorems compared in `comparator.json` via `#print axioms`.
 The kernel gate reads the printed axiom lists and fails on anything beyond `propext`,
 `Classical.choice`, `Quot.sound`. Other declarations (including `CyclicDeficiency/Sanity.lean`,
 public definitions, and compiler-generated auxiliary theorems such as `*.eq_1`) are not separately
@@ -31,3 +31,9 @@ queried here.
 #print axioms CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le
 #print axioms CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_linear
 #print axioms CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc
+#print axioms CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper
+#print axioms CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat
+#print axioms CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_linear
+#print axioms CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five
+#print axioms CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_sandwich
+#print axioms CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto

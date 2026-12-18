@@ -8,7 +8,7 @@
     }
   ],
   "license": "Apache-2.0",
-  "description": "Standalone pure-kernel Lean 4 + Mathlib formalization refuting Conjecture 5.4 of Asratian, Casselgren, and Petrosyan (arXiv:1711.04292v1) and establishing the tight asymptotic order def_c(G_h) = Theta(h 3^h): for the complete ternary tree of height h plus an apex joined to its 3^h leaves (G_h), proves 2 def_c(G_h) >= (h - 5) 3^h + 5 for h >= 1, def_c(G_h) > |V(G_h)| for h >= 8, unbounded def_c(G_h)/|V(G_h)|, matching upper bounds def_c(G_1) = 0, 2 def_c(G_h) <= (4h - 7) 3^(h-1) + 5 (h >= 2, stated in integer form as 6 d + 7 3^h <= 4 h 3^h + 15 for a witnessed d >= def_c(G_h)), and 3 def_c(G_h) <= 2 h 3^h (h >= 1) via a midpoint-shift coloring, per-set and graph-level arc-cover vs colour-addition equivalence, and def_c(G) <= def(G). All 14 compared theorems in Solution.lean and the CyclicDeficiency library are proved with zero sorry, zero native_decide, and standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Standalone pure-kernel Lean 4 + Mathlib formalization refuting Conjecture 5.4 of Asratian, Casselgren, and Petrosyan (arXiv:1711.04292v1) and establishing the exact asymptotic limit lim_{h->inf} def_c(G_h)/(h 3^h) = 1/2: for the complete ternary tree of height h plus an apex joined to its 3^h leaves (G_h), proves 2 def_c(G_h) >= (h - 5) 3^h + 5 (h >= 1), def_c(G_h) > |V(G_h)| (h >= 8), unbounded def_c(G_h)/|V(G_h)|, midpoint-shift upper bounds, overlapping-range upper bounds 72 def_c(G_h) <= (36h - 73) 3^h + 144 - 63(-1)^h (h >= 2), 2 def_c(G_h) <= h 3^h (h >= 1), def_c(G_h) <= |V(G_h)| for 1 <= h <= 5, the two-sided sandwich, per-set and graph-level arc-cover vs colour-addition equivalence, and def_c(G) <= def(G). All 20 compared theorems in Solution.lean and the CyclicDeficiency library are proved with zero sorry, zero native_decide, and standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "keywords": [
     "Lean 4",
     "Mathlib",
@@ -82,6 +82,21 @@
     },
     {
       "identifier": "https://doi.org/10.1007/s10878-007-9106-0",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.7151/dmgt.2656",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-030-19955-5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.disc.2015.12.028",
       "relation": "references",
       "resource_type": "publication-article"
     }

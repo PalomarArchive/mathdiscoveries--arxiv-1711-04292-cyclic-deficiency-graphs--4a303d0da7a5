@@ -9,6 +9,10 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Order.Interval.Set.OrdConnected
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
 
 /-! # Palomar Challenge: arXiv:1711.04292v1 Conjecture 5.4 (`def_c(G) ≤ |V(G)|`) is false
 Definitions as in `CyclicDeficiency/Defs.lean`; theorems matched by `Solution.lean`. -/
@@ -75,6 +79,10 @@ def CyclicDeficiencyAddLe {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Ad
     ∃ B : Fin n → Finset (Fin t),
       (∀ v : Fin n, IsCyclicInterval (incidentColors G α v ∪ B v)) ∧
       (∑ v : Fin n, (B v).card) ≤ d
+/-- The exact cyclic deficiency `def_c(G)` of a finite simple graph `G`:
+the least `d : ℕ` satisfying `CyclicDeficiencyLe G d`. -/
+noncomputable def cyclicDeficiency {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : ℕ :=
+  sInf {d : ℕ | CyclicDeficiencyLe G d}
 
 /-- Conjecture 5.4 (`def_c(G) ≤ |V(G)|` for every finite simple graph) is false. -/
 theorem not_cyclic_deficiency_le_card_vertices :
@@ -136,5 +144,37 @@ theorem cyclicDeficiencySet_add_le_iff_arc {t : ℕ} (ht : 1 ≤ t) (A : Finset 
     (∃ B : Finset (Fin t), IsCyclicInterval (A ∪ B) ∧ B.card ≤ d) ↔
       (∃ (start len : ℕ), len ≤ t ∧
         (∀ x ∈ A, ∃ j < len, x.1 = (start + j) % t) ∧ len ≤ A.card + d) := by sorry
+/-- Exact leading-term upper bound for `G_h = ternaryTreeApex h` (`h ≥ 2`):
+there exists `d : ℕ` with `CyclicDeficiencyLe (ternaryTreeApex h) d` and
+`72 * d ≤ (36 * h - 73) * 3^h + 144 - 63 * (-1)^h`. -/
+theorem cyclic_deficiency_ternaryTreeApex_exact_upper (h : ℕ) (hh : 2 ≤ h) :
+    ∃ d : ℕ, CyclicDeficiencyLe (ternaryTreeApex h) d ∧
+      (72 : ℤ) * (d : ℤ) ≤ (36 * (h : ℤ) - 73) * (3 : ℤ) ^ h + 144 - 63 * (-1 : ℤ) ^ h := by sorry
+/-- Subtraction-free `ℕ` form of `cyclic_deficiency_ternaryTreeApex_exact_upper` (`h ≥ 2`):
+some `d` satisfies `CyclicDeficiencyLe (ternaryTreeApex h) d` and
+`72 * d + 73 * 3^h ≤ 36 * h * 3^h + (if h % 2 = 0 then 81 else 207)`. -/
+theorem cyclic_deficiency_ternaryTreeApex_exact_upper_nat (h : ℕ) (hh : 2 ≤ h) :
+    ∃ d : ℕ, CyclicDeficiencyLe (ternaryTreeApex h) d ∧
+      72 * d + 73 * 3 ^ h ≤ 36 * h * 3 ^ h + (if h % 2 = 0 then 81 else 207) := by sorry
+/-- Clean linear-coefficient upper bound `2 * def_c(G_h) ≤ h * 3^h` for every `h ≥ 1`
+(zero `+ O(3^h)` error term, tightening `3 * d ≤ 2 * h * 3^h` to the exact `1/2` leading constant). -/
+theorem cyclic_deficiency_ternaryTreeApex_exact_linear (h : ℕ) (hh : 1 ≤ h) :
+    ∃ d : ℕ, CyclicDeficiencyLe (ternaryTreeApex h) d ∧ 2 * d ≤ h * 3 ^ h := by sorry
+/-- The overlapping-range upper bound lies below `|V(G_h)|` for every `1 ≤ h ≤ 5`
+(`U_1 = 0 ≤ 5`, `U_2 = 1 ≤ 14`, `U_3 = 16 ≤ 41`, `U_4 = 81 ≤ 122`, `U_5 = 364 ≤ 365`). -/
+theorem cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five (h : ℕ) (hh1 : 1 ≤ h) (hh5 : h ≤ 5) :
+    CyclicDeficiencyLe (ternaryTreeApex h) (nVerts h) := by sorry
+/-- Exact two-sided sandwich on `def_c(G_h) = cyclicDeficiency (ternaryTreeApex h)` for every `h ≥ 2`:
+`36 * (h - 5) * 3^h + 180 ≤ 72 * def_c(G_h) ≤ (36 * h - 73) * 3^h + 144 - 63 * (-1)^h`. -/
+theorem cyclic_deficiency_ternaryTreeApex_sandwich (h : ℕ) (hh : 2 ≤ h) :
+    (36 * ((h : ℤ) - 5)) * (3 : ℤ) ^ h + 180 ≤
+      (72 : ℤ) * (cyclicDeficiency (ternaryTreeApex h) : ℤ) ∧
+    (72 : ℤ) * (cyclicDeficiency (ternaryTreeApex h) : ℤ) ≤
+      (36 * (h : ℤ) - 73) * (3 : ℤ) ^ h + 144 - 63 * (-1 : ℤ) ^ h := by sorry
+/-- Exact asymptotic limit `lim_{h → ∞} def_c(G_h) / (h · 3^h) = 1/2`. -/
+theorem cyclic_deficiency_ternaryTreeApex_tendsto :
+    Filter.Tendsto
+      (fun h : ℕ => (cyclicDeficiency (ternaryTreeApex h) : ℝ) / ((h : ℝ) * (3 : ℝ) ^ h))
+      Filter.atTop (nhds (1 / 2 : ℝ)) := by sorry
 
 end CyclicDeficiency

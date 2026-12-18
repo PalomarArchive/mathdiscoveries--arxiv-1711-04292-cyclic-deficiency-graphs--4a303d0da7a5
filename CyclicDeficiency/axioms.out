@@ -16,3 +16,17 @@
  Classical.choice,
  Quot.sound]
 'CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]

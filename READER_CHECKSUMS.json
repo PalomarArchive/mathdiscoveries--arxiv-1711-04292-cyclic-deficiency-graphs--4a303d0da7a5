@@ -4,44 +4,52 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "7365e9896fd11362a74790f43636712dcf7fb0007a1eac7af4c462730e86f77e",
+      "source_sha256": "270fbf1c10adb1d1ae36846bd6b15ff1d1e3cc5079595db30581755158d19d46",
       "source_lines": 34,
-      "reader_sha256": "559460df579ca440ab337ebd826de03c96dcda737bc70e0ba13c0505a1a9f142",
-      "reader_lines": 89,
+      "reader_sha256": "1043fcc2d77da7d678b009056c9ff0e44682b73a8369ef0cbe86f03db39dfa60",
+      "reader_lines": 104,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "250d04a19bef7c655ea39ff563bdfdb560ad22b4ee2a432533633bee04c6fcb4",
+      "source_lines": 11,
+      "reader_sha256": "b78a296121f654730ad7286cb66cfd5cc140f3e2699317cd111eaf39235f7a96",
+      "reader_lines": 12,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "CyclicDeficiency/fidelity.json",
-      "source_sha256": "b5edcfafc3921329144f3d0a882a91abb2d3d716616cd9528b0195daf92eb138",
-      "source_lines": 273,
-      "reader_sha256": "b5d0c768f758200a50d7e0590cd0b24e9b10779bde26b0b428fe52aaec63c30e",
-      "reader_lines": 233,
+      "source_sha256": "b6286c2981f1a401974663e796f36265064fe61bdadfa004f1290db19510f384",
+      "source_lines": 382,
+      "reader_sha256": "8c099e4cffcaf5851c60f81d1973765dfe348e8a500820f110df77aff55a4528",
+      "reader_lines": 335,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "CyclicDeficiency/receipt.json",
-      "source_sha256": "84451586ab801419d965c381e16c8e868924219823c208e0e2d191de866bd1ae",
-      "source_lines": 1892,
-      "reader_sha256": "5961835140a127d91e74bed46d69e54d44f7a6b1a30ddb4a13808ee2344be647",
-      "reader_lines": 1654,
+      "source_sha256": "bb5da9e67ad86200bce06c4c4bd0a06780a4c3bea494806e44207aa7a6906f3c",
+      "source_lines": 2324,
+      "reader_sha256": "8eab56c7ee8b8bf6cd7bcd9b0628803a19d57ac9891d40e2a7cc0b9002c7e847",
+      "reader_lines": 2044,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "02527475de94966b1200d7963cafa43b9affa552da15fd934375977e3c9b4fb5",
-      "source_lines": 183,
-      "reader_sha256": "8b768f3ad77b07c8bdbab92c848d92775d7485046a07b496548d44b3131635c4",
-      "reader_lines": 185,
+      "source_sha256": "4fa6f6ddf331224dd5791ac1545bdaa673e448c64522d1b6a39e2342ca0e8bc3",
+      "source_lines": 221,
+      "reader_sha256": "aea00a701d1ac28e07da3108b0f48d75ec33267d00d121cce614040068e03ec4",
+      "reader_lines": 223,
       "summary": "reader checksum note added"
     },
     {
       "path": "Solution.lean",
-      "source_sha256": "d97f924004252b2eaca46f3b6597c342cb1ef410a0a28a7fff7e663cf41a9724",
-      "source_lines": 29,
-      "reader_sha256": "d97f924004252b2eaca46f3b6597c342cb1ef410a0a28a7fff7e663cf41a9724",
-      "reader_lines": 29,
+      "source_sha256": "a6e2dcb86ff8299766713e4f8d0324c2a6ee581adc8a2be36d815958334da3a2",
+      "source_lines": 35,
+      "reader_sha256": "a6e2dcb86ff8299766713e4f8d0324c2a6ee581adc8a2be36d815958334da3a2",
+      "reader_lines": 35,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "59bcad6e8b678415ee2dc931acae147fdf74631a1619b94c2a1be7bd5ba14d86",
+      "dossier_sha256": "d97f924004252b2eaca46f3b6597c342cb1ef410a0a28a7fff7e663cf41a9724",
       "dossier_code_sha256": "ad11007a3cab3aaa04fc4aca2cc41ac03a817c5444eb5900c30bfe558a4b751c",
       "dossier_doc_slots": [
         [
@@ -49,30 +57,19 @@
           false,
           "mod_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "d97f924004252b2eaca46f3b6597c342cb1ef410a0a28a7fff7e663cf41a9724",
+        "59bcad6e8b678415ee2dc931acae147fdf74631a1619b94c2a1be7bd5ba14d86"
       ]
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "3445206f1477cf7868e786fb544139f5db78ab4808910fd45ba7e5e4a74358ac",
-      "source_lines": 221,
-      "reader_sha256": "1d0343ed05d8fa77fd9340bba328f3779053d66bff90be311e92ffb491118189",
-      "reader_lines": 221,
+      "source_sha256": "c99a46b4b00ada320fb660cfa8dc565d0d5c798929327b1035a0b224317a4e9b",
+      "source_lines": 265,
+      "reader_sha256": "37332ca4ddc8658523c708b33cfbd7aa278bbcb191f2f8fdf6ae4bd925b0890e",
+      "reader_lines": 265,
       "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "receipt.json",
-      "source_sha256": "54ae6f7d25a810aa7bd034e5f5d3d69bb4040b5f16b077e39664a528be8cea05",
-      "source_lines": 1868,
-      "reader_sha256": "cd55cb21a52422d9971018808f56ecf2b0138108f31481f5eccdee6e9cf49ba6",
-      "reader_lines": 1636,
-      "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "CITATION.cff",
-      "source_sha256": "78e3222a500f676d42163f4b1ed7695751cf4ad68446374255df848c3f090dbe",
-      "source_lines": 11,
-      "reader_sha256": "c981c0699179f5b171b3ae688bd56aba67acb02a319ed6aba69658b8faabcc84",
-      "reader_lines": 12
     }
   ]
 }

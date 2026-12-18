@@ -2,22 +2,21 @@
   "schema_version": 2,
   "target": "CyclicDeficiency",
   "spec_module": "Challenge",
-  "spec_sha256": "af6f41574d996ae2f527afb16fd82b7ea7246aa91932ce9e5b1d93b158e7018e",
-  "sources_sha256": "2690f0fe1f21e57af4f733c868733220434e99802fe5b5f67fd66383ebc59100",
+  "spec_sha256": "ad7a566fdc22e118391f2d399176d8d3e9764722cd05e4db2f7497cb4dbe3689",
+  "sources_sha256": "6ad3175cb0e597ac1464e9eb8b4a53249c0f2865ee131375e591382c1677e607",
   "verdict": "PASS",
   "blocking_reds": 0,
   "discipline": "pure-math",
   "open_problems": [],
   "external_hypotheses": [],
   "scope": {
-    "axiom_reports": 14,
-    "specification_definitions": 14,
-    "compared_theorems": 14,
+    "axiom_reports": 20,
+    "specification_definitions": 15,
+    "compared_theorems": 20,
     "supporting": 0,
-    "claims_total": 14,
-    "claims_exact_in_lean": 14,
-    "note": "Verify.lean issues 14 standalone #print axioms queries, one for each of the 14 explicitly listed compared theorems in CyclicDeficiency. It does not query every public declaration: the 14 specification definitions of Challenge.lean, Sanity.lean theorems, and compiler-generated auxiliary theorems such as *.eq_1 are not separately queried in Verify.lean.",
-    "summary": "claims: exact=14 of 14; witness_coverage: inapplicable=3, required=11; footgun_signoffs: 5 (modulo_operator=4, nat_truncating_sub=1), all safe; blocking reds: 0"
+    "claims_total": 20,
+    "claims_exact_in_lean": 20,
+    "summary": "20 of 20 exact. Witness coverage required for 16 and inapplicable for 4. All 10 flags safe (5 modulo, 3 subtraction, 1 infimum, 1 division). Zero blocking reds."
   },
   "claims": [
     {
@@ -54,7 +53,7 @@
       "informal_statement": "For every h ≥ 1, the graph G_h (the complete ternary tree of height h plus one apex vertex joined to its 3^h leaves) satisfies 2 · def_c(G_h) ≥ (h - 5) · 3^h + 5, stated without subtraction as h · 3^h + 5 ≤ 2 · d + 5 · 3^h for every natural number d with def_c(G_h) ≤ d.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_ge_nonvacuous",
       "outside_lean_barrier": null
@@ -171,7 +170,7 @@
       "informal_statement": "For every height h ≥ 2, there exists a natural number d satisfying `CyclicDeficiencyLe (ternaryTreeApex h) d` and `6 * d + 7 * 3 ^ h ≤ 4 * h * 3 ^ h + 15` (equivalently 2 · def_c(G_h) ≤ (4h - 7) · 3^(h - 1) + 5).",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
+      "is_main": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nonvacuous",
       "outside_lean_barrier": null
@@ -201,33 +200,136 @@
       "witness_coverage": "required",
       "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclicDeficiencySet_add_le_iff_arc_nonvacuous",
       "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C15",
+      "id": "C15",
+      "lean_theorem": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper",
+      "lean_statement_sha256": "56b0bcae7764bffd49b8dcaa5b3becc12b116bfb7e93c62fde434ee1c7964f65",
+      "informal_statement": "For every height h ≥ 2, there exists a natural number d satisfying `CyclicDeficiencyLe (ternaryTreeApex h) d` and `(72 : ℤ) * (d : ℤ) ≤ (36 * (h : ℤ) - 73) * (3 : ℤ) ^ h + 144 - 63 * (-1 : ℤ) ^ h` (equivalently 72 · def_c(G_h) ≤ (36h - 73) · 3^h + 144 - 63 · (-1)^h).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C16",
+      "id": "C16",
+      "lean_theorem": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat",
+      "lean_statement_sha256": "9765883b6f9a08027e29a967f4e60b246e1ca14337d7f5c92bb04d40c7576056",
+      "informal_statement": "For every height h ≥ 2, there exists a natural number d satisfying `CyclicDeficiencyLe (ternaryTreeApex h) d` and `72 * d + 73 * 3 ^ h ≤ 36 * h * 3 ^ h + (if h % 2 = 0 then 81 else 207)` (the subtraction-free natural-number form of Claim 15).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C17",
+      "id": "C17",
+      "lean_theorem": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_linear",
+      "lean_statement_sha256": "a4e8bd335a143e552a2f412792e503a814ccd85234a76918be668443a36ed1b8",
+      "informal_statement": "For every height h ≥ 1, there exists a natural number d satisfying `CyclicDeficiencyLe (ternaryTreeApex h) d` and `2 * d ≤ h * 3 ^ h` (equivalently def_c(G_h) ≤ (1/2) h · 3^h with zero lower-order error term).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_linear_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C18",
+      "id": "C18",
+      "lean_theorem": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five",
+      "lean_statement_sha256": "ae84019ed8228c4c0156aefa9af905a720ba0efc7c6f2ea8d5302b9de0ff545e",
+      "informal_statement": "For every height h with 1 ≤ h ≤ 5, the graph G_h satisfies `CyclicDeficiencyLe (ternaryTreeApex h) (nVerts h)`, that is, def_c(G_h) ≤ |V(G_h)|.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nVerts_of_le_five_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C19",
+      "id": "C19",
+      "lean_theorem": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_sandwich",
+      "lean_statement_sha256": "748cf677daab092f7354c2231832e8784fbc4f4ac4c12eec41a9479be484bb8d",
+      "informal_statement": "For every height h ≥ 2, the exact cyclic deficiency `def_c(G_h) = cyclicDeficiency (ternaryTreeApex h) = sInf {d : ℕ | CyclicDeficiencyLe (ternaryTreeApex h) d}` satisfies the two-sided inequality `(36 * ((h : ℤ) - 5)) * (3 : ℤ) ^ h + 180 ≤ (72 : ℤ) * (cyclicDeficiency (ternaryTreeApex h) : ℤ) ≤ (36 * (h : ℤ) - 73) * (3 : ℤ) ^ h + 144 - 63 * (-1 : ℤ) ^ h`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "CyclicDeficiency.Sanity.cyclic_deficiency_ternaryTreeApex_le_nonvacuous",
+      "outside_lean_barrier": null
+    },
+    {
+      "claim_id": "C20",
+      "id": "C20",
+      "lean_theorem": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto",
+      "lean_statement_sha256": "96d0aa8217a1fdb3743e7b739729cdd5c717e444b15272742644de849ef6f4fe",
+      "informal_statement": "The normalized cyclic deficiency `def_c(G_h) / (h · 3^h)` converges to `1/2` as `h → ∞`: `Filter.Tendsto (fun h : ℕ => (cyclicDeficiency (ternaryTreeApex h) : ℝ) / ((h : ℝ) * (3 : ℝ) ^ h)) Filter.atTop (nhds (1 / 2 : ℝ))`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null,
+      "outside_lean_barrier": null
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "CyclicDeficiency.CyclicDeficiencyLe",
       "kind": "modulo_operator",
-      "justification": "The only % is (start v + j) % t, and t is bound together with the witness _ht : 1 <= t, so the m % 0 = m case never arises; % t then gives the cyclic position in Fin t as the source requires. Safe."
+      "justification": "The existential t : ℕ carries 1 ≤ t. Each (start v + j) % t is a palette index. Reducing the unrestricted start first leaves the arc unchanged. Lengths range from 0 to t, so there is no repeated position within the arc."
     },
     {
       "declaration": "CyclicDeficiency.CyclicDeficiencyLe",
       "kind": "nat_truncating_sub",
-      "justification": "len v - G.degree v: degree_le_arc_len (C10) proves G.degree v <= len v for every proper colouring and covering arc, so it never truncates and the summand is exactly |arc| - |S(v, alpha)|. Truncation could only have lowered the modelled def_c, which would strengthen the lower bounds C1-C4, C6, C7. Safe."
+      "justification": "The summands really are natural subtractions. Properness gives distinct colors for the neighbors of v. Coverage puts them in the image of len v positions, so degree v ≤ len v as in C10. No summand loses a negative part, including at isolated vertices."
+    },
+    {
+      "declaration": "CyclicDeficiency.cyclicDeficiency",
+      "kind": "junk_value_api",
+      "justification": "For n > 0 take t = n, color each unordered pair by the sum modulo n and take full arcs at every vertex. Addition by a fixed vertex is injective modulo n. The budget ∑ᵥ(n − deg v) works. For n = 0 take t = 1 and empty vertex data at cost 0. Thus every graph here has a least natural feasible budget, including G₀. The empty-set default is unreachable."
     },
     {
       "declaration": "CyclicDeficiency.cyclicDeficiencySet_add_le_iff_arc",
       "kind": "modulo_operator",
-      "justification": "(start + j) % t under the explicit hypothesis ht : 1 <= t; start is unrestricted, but % t reduces it. Python exhaustive check t = 1..7 agrees. Safe."
+      "justification": "C14 assumes 1 ≤ t. For len ≤ t, distinct offsets below len give distinct residues even across the wrap. The cover has cardinality len, so the budget len ≤ |A| + d counts the missing colors correctly. Empty A allows len = 0."
+    },
+    {
+      "declaration": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper",
+      "kind": "nat_truncating_sub",
+      "justification": "Static warning only. In C15 the cast of h precedes subtraction, both powers have integer bases, and the final subtraction is in ℤ. At h = 2, 36h − 73 is −1, which contributes −9 and leaves 72."
+    },
+    {
+      "declaration": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_exact_upper_nat",
+      "kind": "modulo_operator",
+      "justification": "The modulus is the positive natural 2. In C16 the test h % 2 = 0 selects 81 = 144 − 63 for even h and 207 = 144 + 63 otherwise. This encodes precisely the integer sign term of C15."
+    },
+    {
+      "declaration": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_sandwich",
+      "kind": "nat_truncating_sub",
+      "justification": "Static warning only. In C19 the expressions h − 5, 36h − 73 and the final subtraction all occur in ℤ. At h = 2 the lower side is −792 and the upper side is 72. Both bounds compare with 72 times the same cast minimum."
+    },
+    {
+      "declaration": "CyclicDeficiency.cyclic_deficiency_ternaryTreeApex_tendsto",
+      "kind": "division_operator",
+      "justification": "C20 divides in ℝ. At h = 0 a single edge has cyclic deficiency 0, so the totalized ratio is 0 / 0 = 0. Eventually h ≥ 1 on natural atTop and h·3^h > 0. The value at zero is irrelevant. The target 1 / 2 has nonzero denominator."
     },
     {
       "declaration": "CyclicDeficiency.degree_le_arc_len",
       "kind": "modulo_operator",
-      "justification": "(start + j) % t under explicit ht : 1 <= t; the arc has len <= t distinct residues. Safe."
+      "justification": "C10 assumes 1 ≤ t. Each adjacent color equals a remainder from a position j < len. The image has at most len elements and properness makes the neighbor map injective. No such position exists for len = 0, forcing no neighbors."
     },
     {
       "declaration": "CyclicDeficiency.isCyclicInterval_iff_arc",
       "kind": "modulo_operator",
-      "justification": "(start + j) % t under explicit ht : 1 <= t; Python exhaustive check t = 1..7 (254 sets) agrees. Safe."
+      "justification": "C8 assumes 1 ≤ t. The unrestricted natural start gives the same residues after reduction modulo t. The pointwise iff describes the exact set, including wrap-around, empty length 0 and full length t. This works also for t = 1."
     }
   ]
 }
