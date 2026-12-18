@@ -18,12 +18,12 @@ sources:
   - title: "Disproof of the cyclic deficiency bound def_c(G) <= |V(G)|"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/arxiv-1711-04292-cyclic-deficiency-graphs"
+    id: "https://doi.org/10.5281/zenodo.25366215"
     type: paper
-    location: "https://mathdiscoveries.org/results/arxiv-1711-04292-cyclic-deficiency-graphs"
+    location: "https://doi.org/10.5281/zenodo.25366215"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion paper, archive record, and source claim ledger stating the 14 compared Lean 4 theorems, all proved with standard axioms only, zero sorry outside Challenge.lean's 14 specification placeholders and zero native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion paper, archive record, and source claim ledger stating the 14 compared Lean 4 theorems, all proved with standard axioms only, zero sorry outside Challenge.lean's 14 specification placeholders and zero native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1711-04292-cyclic-deficiency-graphs."
   - title: "Cyclic Deficiency of Graphs"
     authors:
       - "Armen S. Asratian"
