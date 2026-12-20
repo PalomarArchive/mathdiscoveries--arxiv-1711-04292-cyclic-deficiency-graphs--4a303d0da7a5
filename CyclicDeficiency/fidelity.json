@@ -16,7 +16,8 @@
     "supporting": 0,
     "claims_total": 20,
     "claims_exact_in_lean": 20,
-    "summary": "20 of 20 exact. Witness coverage required for 16 and inapplicable for 4. All 10 flags safe (5 modulo, 3 subtraction, 1 infimum, 1 division). Zero blocking reds."
+    "summary": "20 of 20 exact. Witness coverage required for 16 and inapplicable for 4. All 10 flags safe (5 modulo, 3 subtraction, 1 infimum, 1 division). Zero blocking reds.",
+    "note": "Here scope.supporting is 0 because Verify.lean records no standalone #print axioms queries outside comparator.json; within comparator.json, the 20 compared claims comprise 6 main and 14 supporting."
   },
   "claims": [
     {
